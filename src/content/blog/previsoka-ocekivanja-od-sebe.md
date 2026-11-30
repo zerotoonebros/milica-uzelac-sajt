@@ -25,3 +25,5 @@ Najveći deo mog umora nije dolazio od obaveza, nego od **unutrašnjeg ,,moraš�
 Nije mi bila potrebna velika transformacija, već pomeranje: manje obaveza, više prisutnosti, realna očekivanja, dozvola da bude dovoljno. S obzirom da sam coach, vrlo brzo sam prepoznala i adresirala svoje stanje premora, koje bi bez moje reakcije preraslo u burnout. Mogu i tebi da pomognem, ako se pronalaziš u mom tekstu i situaciji, da na jednostavan i pravi način pronađeš put ka svom miru i racionalnom očekivanju od sebe.
 
 **Previsoka očekivanja nisu znak ambicije,** često su znak da ljubav prema sebi odlažemo za dan kada sve završimo. A taj dan nikad ne dođe dok ga same ne proglasimo dovoljnim.
+
+Ako osećaš da je došao trenutak da menjaš visoka očekivanja od sebe, tu sam da ti budem podrška, [zakaži uvodni razgovor](/zakazivanje/).
