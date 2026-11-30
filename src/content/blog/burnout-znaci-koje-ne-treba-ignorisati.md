@@ -26,4 +26,4 @@ Da li nekad razmišljaš šta je tvoja autentičnost? U čemu uživaš, a šta t
 
 Coaching može da ti pomogne da preispitaš svoje emocije, osećanja i da pokažeš svoju ranjivost. Pre svega sebi.  To je znak brige o sebi, a ne slabosti.
 
-Želiš da zajedno zavirimo u tvoju autentučnost? [Zakaži uvodni razgovor](/zakazivanje/).
+Želiš da zajedno zavirimo u tvoju autentičnost? [Zakaži uvodni razgovor](/zakazivanje/).
