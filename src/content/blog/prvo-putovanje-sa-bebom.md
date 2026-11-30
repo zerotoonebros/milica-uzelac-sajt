@@ -2,7 +2,7 @@
 naslov: Prvo putovanje sa bebom
 opis: Tekst je fokusiran na psihološku pripremu roditelja pred prvo putovanje sa bebom. Umesto logistike i detaljne organizacije, važno je da odvojite vreme za razgovor o očekivanjima od ovog putovanja, kako i kako ćete tačno jedno drugom biti podrška, kada putovanje postane suviše naporno i izazovno.
 datum: 2026-08-14
-kategorija: Lični razvoj
+kategorija: Putovanja sa bebom
 slika: ''
 slika_alt: ''
 nacrt: false
