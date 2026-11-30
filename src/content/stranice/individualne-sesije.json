@@ -19,7 +19,7 @@
       "stojiš pred važnom odlukom i treba ti prostor da je sagledaš",
       "želiš da razumeš uverenja koja te koče i zameniš ih onima koja te podržavaju"
     ],
-    "slika": "",
+    "slika": "/src/assets/uploads/milica-5.webp",
     "slika_alt": "Coaching razgovor"
   },
   "kako": {
@@ -50,7 +50,7 @@
       {
         "ikona": "sat",
         "naziv": "Trajanje sesije",
-        "vrednost": "Upiši trajanje (npr. 60 minuta)"
+        "vrednost": "60 minuta"
       },
       {
         "ikona": "mesto",
@@ -60,12 +60,12 @@
       {
         "ikona": "kalendar",
         "naziv": "Dinamika",
-        "vrednost": "Upiši dinamiku (npr. na dve nedelje)"
+        "vrednost": "7 - 14 dana"
       },
       {
         "ikona": "srce",
         "naziv": "Cena",
-        "vrednost": "Upiši cenu ili „po dogovoru na uvodnom razgovoru“"
+        "vrednost": "Cena"
       }
     ]
   },
@@ -87,11 +87,11 @@
       },
       {
         "pitanje": "Kako izgleda online sesija?",
-        "odgovor": "Radimo preko video poziva. Potrebni su ti stabilna internet veza i mesto na kome možeš slobodno da govoriš. Online rad je jednako delotvoran kao rad uživo."
+        "odgovor": "Radimo preko video poziva. Potrebni su ti stabilna internet veza i mesto na kome možeš slobodno da govoriš i da imaš koncentraciju i mir. Online rad je jednako delotvoran kao rad uživo."
       },
       {
         "pitanje": "Šta ako moram da otkažem termin?",
-        "odgovor": "Termin možeš da pomeriš ili otkažeš uz blagovremenu najavu. Tačne uslove dobijaš pre početka saradnje."
+        "odgovor": "Termin možeš da pomeriš ili otkažeš uz blagovremenu najavu minimum jedan dan pred coaching sesiju. Tačne uslove dobijaš pre početka saradnje."
       }
     ]
   }
