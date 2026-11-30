@@ -1,39 +1,33 @@
 ---
-naslov: "Karijerna promena posle 30. godine: odakle početi"
-opis: Osećaj da si prerasla svoj posao nije hir. Evo kako da strah pretvoriš u plan — bez naglih rezova i bez čekanja „pravog trenutka“.
-datum: "2026-10-22"
-kategorija: Karijera
-slika: ""
-slika_alt: ""
+naslov: Zdrava ishrana iz ugla jednog coach-a
+opis: Lična priča o putu ka zdravijem životu – kroz promene u ishrani, uvođenje zdravih navika i svakodnevnu borbu sa različitim izazovima i načinom na koji sam ih prevazišla. Iskreno i motivišuće, uz korisne savete za početak!
+datum: 2025-06-22
+kategorija: Lični razvoj
+slika: ''
+slika_alt: ''
 nacrt: false
-seo_naslov: "Karijerna promena posle 30. godine: odakle početi"
-seo_opis: Razmišljaš o promeni karijere ili kompanije, ali ne znaš odakle da kreneš? Pet pitanja i tri mala koraka koji strah pretvaraju u plan.
+seo_naslov: Zdrava ishrana iz ugla jednog coach-a
+seo_opis: Lična priča o putu ka zdravijem životu – kroz promene u ishrani, uvođenje zdravih navika i svakodnevnu borbu sa različitim izazovima i načinom na koji sam ih prevazišla. Iskreno i motivišuće, uz korisne savete za početak!
 ---
 
-„Imam dobar posao, a nedeljom uveče me steže u stomaku.“ Ovu rečenicu čujem često. I skoro uvek je prati druga: „Ali kasno je da sada nešto menjam.“
+Sredinom maja sam naletela na Instagram post Veroljuba Zmijanca (direktor trke Serbia Business Run) koji govori o navikama našeg društva – treniranje, alkohol, ishrana i tako dalje. Brzo sam preletela ovaj post, baš kao i svaki drugi, ali mi se ipak urezao u pamćenje i zaokupirao pažnju sve do sada.
 
-Nije kasno. Iskustvo koje imaš nije teret koji te drži na mestu — to je kapital koji nosiš sa sobom.
+Jun i leto posvećujem temi zdrave ishrane i zdravog života kroz svoje lično iskustvo. Ovo je idealan tajming, jer je dovoljno kasno da ovog leta uradiš nešto rigorozno i agresivno prema svom telu (što je dobro), a dovoljno rano da kreneš da radiš na sebi za život i sva buduća leta (što je još bolje).
 
-## Prvo razjasni šta tačno želiš da promeniš
+Rečenica Veroljubovog posta koja je popalila sve moje alarme bila je: ,,_Društvo jede toliko junk-a da se **konzumiranje prave hrane smatra posebnom dijetom**._’’ Ovo me je instant vratilo u jun 2015. godine (10 godina – slučajnost!?) i moju veliku odluku da krenem sa hrono ishranom i svojom prvom restrikcijom.
 
-Karijerna promena ne znači uvek novu profesiju. Ponekad je dovoljno promeniti kompaniju, tim, ulogu ili način na koji radiš. Pre nego što daš otkaz u mislima, odgovori sebi na pet pitanja:
+Kao i kod većine mladih devojaka, moja motivacija je bila fizički izgled. Uspeh najviše dugujem svojoj upornosti (osobina na koju sam najponosnija), a rezultat je bio 10 kg manje na vagi. Međutim, ne biste verovali, na početku novog režima ishrane, **najteži je bio uticaj okoline na mene**. Tada sam dozvoljavala da mi bude neprijatno, da se stidim i crvenim za slavskim trpezama i običnim ručkovima i večerama, zato što odbijam da jedem određenu hranu ili uopšte da jedem u vreme koje mi ne odgovara. Ili čak što odbijam velike količine hrane i da sipam po nekoliko puta. Ljudi su se čudili mom ,,glupiranju’’, pitali jesam li bolesna i šta mi je, pa čak i često puta ostajali uvređeni zato što odbijam da se poslužim. Čitav ovaj period pamtim kao veoma mentalno iscrpljujući sa osećajem kako sam ja drugačija i kako je u meni neki problem.
 
-1. Šta me na sadašnjem poslu najviše iscrpljuje — zadaci, ljudi, tempo ili osećaj da ne napredujem?
-2. Kada sam poslednji put bila ponosna na nešto što sam uradila? Šta je to bilo?
-3. Koje moje veštine ljudi najčešće traže i hvale?
-4. Šta bih radila da znam da ne mogu da pogrešim?
-5. Šta mi je u ovoj fazi života najvažnije — sigurnost, fleksibilnost, razvoj, smisao?
+Tokom ovog perioda dobro pamtim da sam se **neprekidno pitala i bila pod stresom zašto ljudi toliko žele da mi nametnu da pojedem** tortu i kolače, ili nešto drugo što ne jedem i uvek sam imala osećaj da je sav fokus na meni i ubeđivanju da prekršim svoj režim ishrane. Bilo mi je krivo što ja tada, a ni sada, ne bih nikoga terala i primoravala ni na šta, a meni su svi imali potrebu da daju komentar. Sećam se i da su me stalno pitali do kad sam na toj dijeti i da su se silno smejali kada sam **objašnjavala** da će to biti moj stil života. I stigli smo do velike reči: **OBJAŠNJAVALA**. Tada sam mislila da svima moram da objasnim i da sam **dužna da se pravdam** i da **odgovaram na svačija radoznala pitanja** i da budem u jednom **izvinjavajućem položaju** zato što jedem kad ja hoću i šta ja hoću. Interesantno, zar ne?
 
-Odgovori ne moraju biti savršeni. Dovoljno je da budu iskreni.
+U narednim godinama veliki izazov mi je pričinjavala karijera turističkog vodiča, jer sam nekoliko meseci godišnje živela van Srbije i zbog čitave te dinamike nisam uspevala da uklopim ni namirnice, ni vreme obroka. Takođe, kad god je stres na poslu postajao neizdrživ, ja bih tražila utehu u hrani. Ali, u isto vreme sam bila nezadovoljna svojom ishranom, primetila sam da ne pijem dovoljno vode i intenzivno razmišljala kako se to sveukupno odražava na moje zdravlje. Kad god bih stigla u Srbiju, vraćala sam se zdravim navikama i tražila motivaciju u nekim lepim događajima (venčanja, rođendani...) da održavam dobru liniju. Sada razumem da je sve ovo bilo krčenje puta na kojem sam danas: menjanje navika i postavljanje prioriteta.
 
-## Tri mala koraka umesto jednog velikog skoka
+Konačno, 2018. godine prestajem da radim kao sezonski turistički vodič, izbacujem rafinisani šećer iz svoje ishrane, vraćam se hrono ishrani, ali sa potpuno novom postavkom u glavi. Ovoga puta ništa nema veze sa fizičkim izgledom, a **moja motivacija je potpuno fokusirana na moje zdravlje**. Ovo je period kada je zdravlje dolazilo na svoje pravo mesto u mom životu i kada su se **druge stvari menjale i pravile prostor da se u velikoj meri posvetim njegovom kvalitetu**. Kasnije su došli i različiti oblici treninga, pa i polumaratoni, kao i čitav izlazak iz industrije turizma, koju sam konačno prepoznala kao veliki izvor stresa za svoj organizam.
 
-- **Istraži.** Razgovaraj sa dve osobe koje već rade ono što tebe zanima. Pitaj ih kako izgleda običan utorak, a ne samo najlepši deo posla.
-- **Probaj u malom.** Kurs, volonterski projekat ili zadatak u sadašnjoj firmi daće ti više informacija od meseci razmišljanja.
-- **Napravi finansijski i vremenski okvir.** Promena je lakša kada znaš koliko vremena i sigurnosti imaš na raspolaganju.
+Zdravlje je jedna od mojih vrhovnih životnih vrednosti, a to potvrđuje činjenica da se ja **sa lakoćom odnosim prema svojoj ishrani**. Lakoća leži u tome da nemam zazubice kada su preda mnom nezdrave namirnice, ali i lakoća da ih odbijam, tj. da odbijam ljude bez diskusije, opravdavanja i objašnjavanja. Veliki napredak za mene je bio kada sam **odlučila da ne želim da tražim sreću i zadovoljstvo u hrani**. Samim tim, hrana nije kontrolisala mene, već ja nju, više nije bila poročna za mene i emocionalno prejedanje se iskorenilo.
 
-## Strah ne nestaje — ali prestaje da vozi
+Danas mi je kristalno jasno da su moji izbori u ishrani samo moje odluke i moj život, i da niko nema prava da se meša u to. Skoro mi je smešno što sam trpela taj pritisak mase i osećala se loše jer želim da treniram i da se hranim zdravo. Problem je u društvu, a ne u meni. Ja uživam u snazi svog tela i uma, a više od pola moje generacije ne može da potrči ni za autobusom. **Moje zdravlje je moj viši cilj i ujedno dobro postavljen cilj, koji ne može tako lako da se sruši nad nekim malim izazovom**. U mojoj glavi postoji formula: **zdravlje = ishrana + trening + mentalno zdravlje.**
 
-Strah je normalan pratilac svake važne odluke. Cilj nije da ga se rešiš, nego da ne odlučuje umesto tebe. Kada imaš plan, strah se seli na suvozačevo mesto.
+Ako ti je teško da posložiš ishranu i stalno poklekneš pred izazovom testa ili slatkiša, treba da razmisliš **zašto ti je važno da ne jedeš nezdravu hranu, šta će ti zdrava hrana doneti u životu i šta ćeš imati ili postići što nemaš sada**. Da li znaš koja je razlika između gladi i emocionalnog prejedanja? Razmišljaj o svom cilju i motivaciji, a ne o izazovima. Izazovi su na svakom koraku, ali su nevidljivi kada je cilj jasno definisan.
 
 Ako želiš da svoj plan napraviš uz podršku, pogledaj kako izgledaju [individualne sesije](/rad-sa-mnom/individualne-sesije/).
