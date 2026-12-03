@@ -1,5 +1,5 @@
 ---
-naslov: 'Od burnout-a do balansa: Prepoznaj. Zaustavi. Izađi.'
+naslov: Od burnout-a do balansa. Prepoznaj. Zaustavi. Izađi.
 opis: |-
   Praktična radionica za sve žene koje žele da prepoznaju rane znake burnout-a, postave granice i vrate snagu, bez griže savesti.
   Znaš onaj osečaj kad ti je svega previše, a opet guraš dalje?
