@@ -3,8 +3,8 @@ naslov: Buđenje sopstvene autentičnosti
 opis: Ovaj tekst govori o buđenju sopstvene autentičnosti i može ti koristiti pri introspekciji i definisanju svojih trenutnih osećanja i stanja.
 datum: 2025-03-04
 kategorija: Lični razvoj
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/barney-goodman-cahrio_p3gk-unsplash.webp
+slika_alt: Autentična devojka gleda u kameru.
 nacrt: false
 seo_naslov: Buđenje sopstvene autentičnosti
 seo_opis: Ovaj tekst govori o buđenju sopstvene autentičnosti i može ti koristiti pri introspekciji i definisanju svojih trenutnih osećanja i stanja.
