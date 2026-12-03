@@ -3,8 +3,8 @@ naslov: Kako prepoznati sopstvenu vrednost i izgraditi samopouzdanje
 opis: Tekst o tome kako se samopouzdanje ne rađa, već gradi kroz odluke, iskustva i male pobede. Saznaj kako da prevaziđeš strah, prepoznaš svoju vrednost i pronađeš unutrašnju snagu za promene koje želiš. Podsećam te koliko si snažna.
 datum: 2026-05-11
 kategorija: Lični razvoj
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/markus-winkler-v_4xm15cvbk-unsplash.webp
+slika_alt: Stara pisaća mašina i papir na kojem piše Be Amazing.
 nacrt: false
 seo_naslov: Kako prepoznati sopstvenu vrednost i izgraditi samopouzdanje
 seo_opis: Tekst o tome kako se samopouzdanje ne rađa, već gradi kroz odluke, iskustva i male pobede. Saznaj kako da prevaziđeš strah, prepoznaš svoju vrednost i pronađeš unutrašnju snagu za promene koje želiš. Podsećam te koliko si snažna.
