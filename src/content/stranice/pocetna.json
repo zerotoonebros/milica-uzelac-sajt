@@ -19,7 +19,7 @@
   },
   "prepoznavanje": {
     "rukopis": "Možda i ti…",
-    "naslov": "Daješ sve od sebe, a i dalje imaš osećaj da *stojiš u mestu*?",
+    "naslov": "Daješ sve od sebe, a i dalje imaš osećaj da *stojiš u mestu*.",
     "stavke": [
       "Znaš da ti treba promena u životu, ali ne znaš odakle da kreneš i ne znaš da li smeš.",
       "Teško ti je da kažeš „ne“, pa tvoje potrebe uvek dođu na red poslednje.",
@@ -31,16 +31,16 @@
   "o_meni": {
     "nadnaslov": "O meni",
     "naslov": "Verujem da svaka žena već nosi *snagu koja joj je potrebna*",
-    "tekst": "Ja sam Milica Uzelac, coach za lični napredak. Kroz coaching razgovore i NLP alate pomažem ženama da razumeju šta ih koči, prepoznaju svoje vrednosti i krenu ka ciljevima koji su zaista njihovi.\n\nMoj pristup je topao, praktičan i bez osuđivanja. Radimo tvojim tempom — ali uvek korak napred.",
+    "tekst": "Ja sam Milica Uzelac, coach za lični napredak. Kroz coaching razgovore i NLP alate pomažem ženama da razumeju šta ih koči, prepoznaju svoje vrednosti i krenu ka ciljevima koji su zaista njihovi.\n\nMoj pristup je topao, praktičan i bez osuđivanja. Radimo tvojim tempom, ali uvek korak napred.",
     "dugme_tekst": "Moja priča",
     "dugme_link": "/o-meni/",
-    "slika": "",
-    "slika_alt": "Milica Uzelac tokom coaching razgovora"
+    "slika": "/src/assets/uploads/milica-26.webp",
+    "slika_alt": "Milica Uzelac sedi na stolici i čita knjigu."
   },
   "usluge": {
     "nadnaslov": "Rad sa mnom",
     "naslov": "Izaberi način rada koji *tebi* odgovara",
-    "tekst": "Bilo da želiš posvećen rad jedan na jedan, podršku grupe ili program koji prolaziš svojim tempom — postoji put koji se uklapa u tvoj život.",
+    "tekst": "Bilo da želiš posvećen rad jedan na jedan, podršku grupe ili program koji prolaziš svojim tempom, postoji put koji se uklapa u tvoj život.",
     "stavke": [
       {
         "ikona": "osoba",
@@ -76,15 +76,19 @@
       "Postavljanje granica",
       "Karijerna promena",
       "Napredak u karijeri",
+      "Karijerna svrha",
       "Ograničavajuća uverenja",
       "Postavljanje ciljeva",
       "Stres i burnout",
       "Balans posla i privatnog života",
       "Komunikacija",
+      "Organizacija i postavljanje prioriteta",
       "Lične vrednosti",
       "Emocije i unutrašnja snaga",
-      "Organizacija",
-      "Porodični coaching"
+      "Ženska energija",
+      "Porodični coaching",
+      "Putovanja sa bebom",
+      "Rodiljestvo"
     ]
   },
   "proces": {
@@ -101,7 +105,7 @@
       },
       {
         "naslov": "Promena, korak po korak",
-        "tekst": "Kroz razgovore i praktične alate gradiš nove navike, uverenja i odluke — i vidiš pomak."
+        "tekst": "Kroz razgovore i praktične alate gradiš nove navike, uverenja i odluke, i vidiš pomak."
       }
     ]
   },
