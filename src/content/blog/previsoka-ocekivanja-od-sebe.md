@@ -3,8 +3,8 @@ naslov: Previsoka očekivanja od sebe
 opis: Ovaj tekst donosi jasan i podržavajući vodič za prepoznavanje previsokih očekivanja od sebe, kao i za preduzimanje prvih koraka ka olakšanju. Kroz svoje lično iskustvo govorim o coaching tehnikama koje su mi pomogle da prevaziđem problem.
 datum: 2026-02-25
 kategorija: Lični razvoj
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/sydney-latham-fz2hmphirbi-unsplash.webp
+slika_alt: Devojka sa umazanom šminkom stavlja papir sa osmehom da joj pokrije usta. Utisak lažnog osmeha.
 nacrt: false
 seo_naslov: Previsoka očekivanja od sebe
 seo_opis: Ovaj tekst donosi jasan i podržavajući vodič za prepoznavanje previsokih očekivanja od sebe, kao i za preduzimanje prvih koraka ka olakšanju. Kroz svoje lično iskustvo govorim o coaching tehnikama koje su mi pomogle da prevaziđem problem.
