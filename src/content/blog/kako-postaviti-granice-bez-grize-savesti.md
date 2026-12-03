@@ -3,8 +3,8 @@ naslov: Da li se i ti osećaš kao žrtva gaslighting-a režima?
 opis: Ovaj tekst ti može pomoći kako da pravilno prepoznaš odlike ,,gaslighting-a'', kao i neku vrstu olakšanja i podrške jer se mnogo nas trenutno oseća baš tako. Takođe, tu su i strategije i alati za ostanak u dobrom emocionalnom stanju.
 datum: 2025-03-19
 kategorija: Stres i balans
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/issa-k_t-b61kdybzhpe-unsplash.webp
+slika_alt: Dve osobe imaju komlikovanu komunikaciju.
 nacrt: false
 seo_naslov: Kako postaviti granice bez griže savesti — 4 koraka
 seo_opis: Teško ti je da kažeš „ne“? Saznaj zašto se javlja griža savesti i kako u četiri koraka da postaviš granice na poslu i u privatnom životu.
