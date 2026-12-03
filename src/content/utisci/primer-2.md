@@ -1,10 +1,10 @@
 ---
-ime: Ime P.
-opis_osobe: učesnica grupne radionice
-usluga: Grupne radionice
-istaknuto: true
+ime: Tamara Tešević
+opis_osobe: klijentkinja, individualne sesije
+usluga: Individualne sesije
+istaknuto: false
 redosled: 2
-primer: true
+primer: false
 ---
 
-Radionica o granicama mi je dala rečenice koje stvarno koristim. Najviše mi je značilo što sam videla da nisam jedina kojoj je teško da kaže „ne“.
+Ćaooo🤗 Samo sam htela da ti kažem da mi je mnogo prijao rad sa tobom❤️ Zaista mi je značilo da osvestim neka uverenja koja godinama nosim sa sobom i žuljaju me kao kamenčići, ali nikako ih nisam bila svesna. Hvala puno na divnom pristupu, strpljenju i toplini koju može da pruži samo neko ko zaista voli svoj posao. 🥰
