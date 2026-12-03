@@ -3,8 +3,8 @@ naslov: 'Karijera nakon porodiljskog odsustva: Zašto povratak na posao nije sam
 opis: Povratak sa porodiljskog odsustva je možda i najkompleksniji trenutak na ženskom karijernom putu. Spektar različitih emocija ovu situaciju čini još izazovnijom, dok većina žena pokušava da žonglira između privatnog i poslovnog života. Pročitajte na koje stvari posebno treba obratiti pažnju.
 datum: 2026-11-30
 kategorija: Karijera
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/helena-lopes-c2wc2zerf3s-unsplash.webp
+slika_alt: Mama radi na laptopu i drži bebu.
 nacrt: false
 seo_naslov: 'Karijera nakon porodiljskog odsustva: Zašto povratak na posao nije samo povratak na staro?'
 seo_opis: Povratak sa porodiljskog odsustva je možda i najkompleksniji trenutak na ženskom karijernom putu. Spektar različitih emocija ovu situaciju čini još izazovnijom, dok većina žena pokušava da žonglira između privatnog i poslovnog života. Pročitajte na koje stvari posebno treba obratiti pažnju.
