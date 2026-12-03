@@ -3,8 +3,8 @@ naslov: Zdrava ishrana iz ugla jednog coach-a
 opis: Lična priča o putu ka zdravijem životu – kroz promene u ishrani, uvođenje zdravih navika i svakodnevnu borbu sa različitim izazovima i načinom na koji sam ih prevazišla. Iskreno i motivišuće, uz korisne savete za početak!
 datum: 2025-06-22
 kategorija: Lični razvoj
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/anna-pelzer-igfigp5onv0-unsplash.webp
+slika_alt: Činija puna zdrave hrane. Čeri paradajz, batat, avokado, zelena salata, leblebija, crveni kupus.
 nacrt: false
 seo_naslov: Zdrava ishrana iz ugla jednog coach-a
 seo_opis: Lična priča o putu ka zdravijem životu – kroz promene u ishrani, uvođenje zdravih navika i svakodnevnu borbu sa različitim izazovima i načinom na koji sam ih prevazišla. Iskreno i motivišuće, uz korisne savete za početak!
