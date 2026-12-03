@@ -3,8 +3,8 @@ naslov: 'Nije mi više dovoljno dobro: Kada je pravo vreme za promenu posla?'
 opis: Pročitaj koji su to prvi signali koji ti pokazuju da je vreme za karijernu promenu. Šta sve može biti promena i kako da je pokreneš. Kako da izabereš opciju koja je u ovom trenutku najpovoljnija za tebe i tvoje životne okolnosti.
 datum: 2026-09-16
 kategorija: Karijera
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/vitaly-gariev-ek9vjwunna4-unsplash.webp
+slika_alt: Dve žene razgovaraju na intervjuu za posao.
 nacrt: false
 seo_naslov: 'Nije mi više dovoljno dobro: Kada je pravo vreme za promenu posla?'
 seo_opis: Pročitaj koji su to prvi signali koji ti pokazuju da je vreme za karijernu promenu. Šta sve može biti promena i kako da je pokreneš. Kako da izabereš opciju koja je u ovom trenutku najpovoljnija za tebe i tvoje životne okolnosti.
