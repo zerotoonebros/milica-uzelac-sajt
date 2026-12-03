@@ -1,5 +1,5 @@
 ---
-naslov: 'Tihi pritisak uspešnih žena: Kako da prestaneš da tražiš previše od sebe'
+naslov: 'Tihi pritisak uspešnih žena: kako da prestaneš da tražiš previše od sebe'
 opis: |-
   Postoje žene koje spolja izgledaju kao da drže sve konce u rukama.
   Karijera. Porodica. Obaveze. Odgovornost.
