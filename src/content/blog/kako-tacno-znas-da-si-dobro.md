@@ -3,8 +3,8 @@ naslov: Kako tačno znaš da si dobro?
 opis: 'Ovaj blog tekst te nežno vraća sebi kroz 8 ključnih aspekata dobrobiti: telo, emocije, misli, duh, odnosi, balans, sloboda i intuicija. Kroz set pažljivo biranih pitanja,dobićeš uvid u svoje trenutno stanje i kako da radiš na pokretanju promene.'
 datum: 2026-07-30
 kategorija: Lični razvoj
-slika: ''
-slika_alt: ''
+slika: /src/assets/uploads/dane-wetton-aksjqnem75y-unsplash.webp
+slika_alt: Devojka se isteže i vežba.
 nacrt: false
 seo_naslov: Kako tačno znaš da si dobro?
 seo_opis: 'Ovaj blog tekst te nežno vraća sebi kroz 8 ključnih aspekata dobrobiti: telo, emocije, misli, duh, odnosi, balans, sloboda i intuicija. Kroz set pažljivo biranih pitanja,dobićeš uvid u svoje trenutno stanje i kako da radiš na pokretanju promene.'
