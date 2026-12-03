@@ -1,6 +1,6 @@
 ---
 ime: Jelena Purić
-opis_osobe: klijentkinja, individualne sesije
+opis_osobe: klijentkinja, karijerni coaching
 usluga: Individualne sesije
 istaknuto: true
 redosled: 1
