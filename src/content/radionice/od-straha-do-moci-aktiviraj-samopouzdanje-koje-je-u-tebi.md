@@ -1,5 +1,5 @@
 ---
-naslov: 'Od straha do moći: Aktiviraj samopouzdanje koje je u tebi'
+naslov: 'Od straha do moći: aktiviraj samopouzdanje koje je u tebi'
 opis: |-
   Strah te ne zaustavlja.
   Zaustavlja te priča o sebi u koju si poverovala.
