@@ -1,5 +1,5 @@
 ---
-naslov: 'Karijerna promena: Od ideje do akcije'
+naslov: 'Karijerna promena: od ideje do akcije'
 opis: |-
   Da li želiš da pokreneš svoj biznis ili dodatni posao?
   Da li želiš da napreduješ na svom trenutnom poslu ili da promeniš kompaniju ili industriju?
