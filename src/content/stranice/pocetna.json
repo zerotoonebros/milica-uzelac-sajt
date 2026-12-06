@@ -70,7 +70,7 @@
   },
   "teme": {
     "nadnaslov": "Teme na kojima radimo",
-    "naslov": "Sa čim ti mogu pomoći",
+    "naslov": "Teme na kojima radimo",
     "stavke": [
       "Samopouzdanje",
       "Postavljanje granica",
@@ -85,10 +85,11 @@
       "Organizacija i postavljanje prioriteta",
       "Lične vrednosti",
       "Emocije i unutrašnja snaga",
+      "Strah i unutrašnje blokade",
       "Ženska energija",
       "Porodični coaching",
       "Putovanja sa bebom",
-      "Rodiljestvo"
+      "Roditeljestvo"
     ]
   },
   "proces": {
