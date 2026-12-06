@@ -6,7 +6,7 @@
   "uvod": {
     "nadnaslov": "Individualne sesije",
     "naslov": "Coaching jedan na jedan, *posvećen samo tebi*",
-    "tekst": "Prostor u kome stajemo, sagledavamo gde si i pravimo plan za ono što želiš da promeniš u karijeri, odnosima ili odnosu prema sebi."
+    "tekst": "Da li imaš osećaj da mnogo toga u tvom životu funkcioniše, ali da ti ipak nešto nedostaje? Da spolja sve izgleda dobro, ispunjavaš svoje obaveze, ostvaruješ ciljeve i brineš o ljudima koji su ti važni, ali negde u svemu tome sve manje čuješ sebe.\n\nVerujem da svaka žena u sebi već poseduje potencijal za promenu. Ponekad joj je potrebna samo prava podrška, vetar u leđa, drugačija perspektiva i siguran prostor u kojem može da zastane, istraži svoje misli i emocije, prepozna šta je sputava i otkrije šta zaista želi.\nKroz individualni coaching proces, koristeći različite coaching alate i transformativni pristup, zajedno radimo na tome da od unutrašnjeg preispitivanja dođeš do jasnoće, osnaživanja i konkretnih koraka.\n\nNe nudim gotova rešenja niti donosim odluke umesto tebe. Moj zadatak je da te pitanjima, alatima, tehnikama i podrškom usmeravam da pronađeš odgovore koji su autentični i pravi za tebe."
   },
   "za_koga": {
     "nadnaslov": "Za koga je",
@@ -15,9 +15,11 @@
       "razmišljaš o promeni posla, kompanije ili karijere i želiš jasan plan",
       "želiš da ojačaš samopouzdanje i utišaš unutrašnjeg kritičara",
       "teško postavljaš granice na poslu, u porodici ili u vezi",
-      "osećaš iscrpljenost i želiš da vratiš balans između posla i privatnog života",
+      "osećaš burnout, iscrpljenost i želiš da vratiš balans između posla i privatnog života",
       "stojiš pred važnom odlukom i treba ti prostor da je sagledaš",
-      "želiš da razumeš uverenja koja te koče i zameniš ih onima koja te podržavaju"
+      "želiš da razumeš uverenja koja te koče i zameniš ih onima koja te podržavaju",
+      "te koči strah, unutrašnje blokade, želiš da živiš autentičnije, slobodnije i u skladu sa svojim vrednostima",
+      "osećaš da imaš mnogo potencijala, ali ne uspevaš u potpunosti da ga iskoristiš"
     ],
     "slika": "/src/assets/uploads/milica-5.webp",
     "slika_alt": "Coaching razgovor"
