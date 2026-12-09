@@ -75,9 +75,16 @@ import s from '../content/stranice/moja-misija.json';
     font-family: var(--font-naslov);
     font-size: clamp(1.6rem, 1.25rem + 1.8vw, 2.6rem);
     font-style: italic;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.28;
     text-wrap: balance;
+  }
+  /* Obostrano poravnanje tek od tableta: na telefonu su redovi prekratki i ostaju velike praznine. */
+  @media (min-width: 48em) {
+    .izjava__tekst {
+      text-align: justify;
+      text-wrap: wrap;
+    }
   }
   .izjava__potpis {
     margin-top: 0.25rem;
