@@ -4,8 +4,14 @@ import Osnovni from '../../../layouts/Osnovni.astro';
 import UvodStranice from '../../../components/UvodStranice.astro';
 import KarticaRadionice from '../../../components/KarticaRadionice.astro';
 import Ikona from '../../../components/Ikona.astro';
-import { mdRed } from '../../../lib/sajt';
+import Fotografija from '../../../components/Fotografija.astro';
+import { mdRed, nadjiSliku } from '../../../lib/sajt';
 import s from '../../../content/stranice/grupne-radionice.json';
+
+// Okvir fotografije prati njen stvarni odnos (između 4:5 i 3:2), pa se ništa ne seče.
+// Dok fotografija nije dodata u panelu, prikazuje se ilustracija-mesto u odnosu 4:5.
+const fajlSlike = nadjiSliku(s.uvod.slika);
+const odnosSlike = fajlSlike ? Math.min(3 / 2, Math.max(4 / 5, fajlSlike.width / fajlSlike.height)) : 4 / 5;
 
 const sve = await getCollection('radionice');
 const naredne = sve
@@ -21,8 +27,21 @@ const prosle = sve
     nadnaslov={s.uvod.nadnaslov}
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
+    poravnato
+    bezLista
     putanja={[{ naziv: 'Rad sa mnom', link: '/rad-sa-mnom/' }, { naziv: 'Grupne radionice' }]}
-  />
+  >
+    <div slot="strana" class="uvod-foto" style={`--odnos-slike:${odnosSlike.toFixed(4)}`} data-otkrij>
+      <Fotografija
+        slika={s.uvod.slika}
+        alt={s.uvod.slika_alt}
+        odnos={odnosSlike.toFixed(4)}
+        sizes="(min-width: 56em) min(40vw, 34rem), 92vw"
+        sablon={2}
+        prioritet
+      />
+    </div>
+  </UvodStranice>
 
   <section class="sekcija sekcija--bez-vrha" aria-labelledby="aktuelne">
     <div class="omot">
@@ -90,6 +109,21 @@ const prosle = sve
 <style>
   /* Naslovi „Aktuelne radionice“ (#aktuelne) i „Održane radionice“ (#odrzane) su mete linkova
      iz menija; razmak iznad ostavlja malo vazduha ispod zaglavlja kada se stranica tu zaustavi. */
+  /* Fotografija uz uvodni tekst. Na širokim ekranima stoji desno i prati tekst (to radi UvodStranice);
+     širina je ograničena tako da cela fotografija uvek stane u visinu ekrana ispod zaglavlja. */
+  .uvod-foto {
+    width: min(100%, 32rem);
+    margin-inline: auto;
+  }
+  .uvod-foto :global(.foto) {
+    box-shadow: var(--senka-2);
+  }
+  @media (min-width: 56em) {
+    .uvod-foto {
+      width: min(100%, (100svh - var(--visina-zaglavlja) - 3rem) * var(--odnos-slike, 0.8));
+      margin-inline: auto 0;
+    }
+  }
   .podnaslov-liste {
     scroll-margin-top: 2.5rem;
     margin-bottom: 2rem;

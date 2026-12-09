@@ -3,9 +3,11 @@ import Osnovni from '../layouts/Osnovni.astro';
 import UvodStranice from '../components/UvodStranice.astro';
 import Fotografija from '../components/Fotografija.astro';
 import Ikona from '../components/Ikona.astro';
-import Oblik from '../components/Oblik.astro';
 import { sajt, md, mdRed, apsolutni } from '../lib/sajt';
 import s from '../content/stranice/o-meni.json';
+
+// Obrazovanje se uključuje/isključuje u panelu (Stranice → O meni → Obrazovanje i iskustvo).
+const prikaziObrazovanje = s.obrazovanje.prikazi !== false;
 
 const shema = {
   '@context': 'https://schema.org',
@@ -22,16 +24,25 @@ const shema = {
 <Osnovni naslov={s.seo.naslov} opis={s.seo.opis} slika={s.prica.slika} shema={shema}>
   <UvodStranice
     rukopis={s.uvod.rukopis}
+    rukopisURedu
+    bezLista
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
     putanja={[{ naziv: 'O meni' }]}
   />
 
   <section class="sekcija sekcija--bez-vrha" aria-labelledby="prica-naslov">
-    <div class="omot dvodelno dvodelno--slika-uza">
+    <div class="omot dvodelno dvodelno--slika-uza prica">
       <div class="prica__slika" data-otkrij>
-        <Oblik vrsta="oblutak" boja="var(--c-svetloplava)" class="prica__oblik" />
-        <Fotografija slika={s.prica.slika} alt={s.prica.slika_alt} oblik="luk" odnos="4/5" sablon={1} prioritet />
+        <Fotografija
+          slika={s.prica.slika}
+          alt={s.prica.slika_alt}
+          oblik="luk"
+          odnos="4/5"
+          sizes="(min-width: 56em) min(42vw, 33rem), 92vw"
+          sablon={1}
+          prioritet
+        />
       </div>
       <div class="stog" data-otkrij style="--kasnjenje:1">
         <span class="nadnaslov">{s.prica.nadnaslov}</span>
@@ -65,19 +76,27 @@ const shema = {
     </div>
   </section>
 
-  <section class="sekcija" aria-labelledby="obrazovanje-naslov">
-    <div class="omot dvodelno">
-      <div class="stog" data-otkrij>
-        <span class="nadnaslov">{s.obrazovanje.nadnaslov}</span>
-        <h2 id="obrazovanje-naslov" set:html={mdRed(s.obrazovanje.naslov)} />
-        <ul class="kvacice">
-          {s.obrazovanje.stavke.map((stavka) => <li>{stavka}</li>)}
-        </ul>
-      </div>
-      <div class="licno" data-otkrij style="--kasnjenje:1">
+  <section class="sekcija" aria-labelledby={prikaziObrazovanje ? 'obrazovanje-naslov' : 'licno-naslov'}>
+    <div class:list={['omot', { dvodelno: prikaziObrazovanje }]}>
+      {
+        prikaziObrazovanje && (
+          <div class="stog" data-otkrij>
+            <span class="nadnaslov">{s.obrazovanje.nadnaslov}</span>
+            <h2 id="obrazovanje-naslov" set:html={mdRed(s.obrazovanje.naslov)} />
+            <ul class="kvacice">
+              {s.obrazovanje.stavke.map((stavka) => (
+                <li>{stavka}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <div class:list={['licno', { 'licno--samo': !prikaziObrazovanje }]} data-otkrij style="--kasnjenje:1">
         <Fotografija slika={s.licno.slika} alt={s.licno.slika_alt} odnos="3/2" sablon={3} />
-        <h3 set:html={mdRed(s.licno.naslov)} />
-        <p>{s.licno.tekst}</p>
+        <div class="licno__tekst">
+          <h3 id="licno-naslov" set:html={mdRed(s.licno.naslov)} />
+          <p>{s.licno.tekst}</p>
+        </div>
       </div>
     </div>
   </section>
@@ -85,19 +104,31 @@ const shema = {
 
 <style>
   .prica__slika {
-    position: relative;
-    width: min(100%, 25rem);
+    width: min(100%, 32.5rem);
     margin-inline: auto;
   }
   .prica__slika :global(.foto) {
-    position: relative;
-    z-index: 1;
     box-shadow: var(--senka-2);
   }
-  .prica__slika :global(.prica__oblik) {
-    width: 70%;
-    right: -22%;
-    bottom: -8%;
+  /* Obostrano poravnanje tek od tableta: na telefonu su redovi prekratki i ostaju velike praznine. */
+  @media (min-width: 48em) {
+    .prica :global(.tekst) {
+      text-align: justify;
+    }
+  }
+  /* Na širokim ekranima fotografija stoji gore levo uz tekst i prati ga pri skrolovanju. */
+  @media (min-width: 56em) {
+    .prica {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .prica__slika {
+      position: sticky;
+      top: calc(var(--visina-zaglavlja) + 1.5rem);
+      /* Treći uslov: fotografija (4:5) uvek cela staje u visinu ekrana ispod zaglavlja. */
+      width: min(100%, 32.5rem, (100svh - var(--visina-zaglavlja) - 3rem) * 0.8);
+      margin-inline: 0 auto;
+    }
   }
   .vrednost {
     display: grid;
@@ -133,14 +164,24 @@ const shema = {
     background: var(--c-papir);
     border: 1px solid var(--c-linija);
   }
-  .licno h3,
-  .licno p {
-    margin-inline: 1rem;
-  }
-  .licno h3 {
-    margin-top: 0.5rem;
+  .licno__tekst {
+    display: grid;
+    gap: 1rem;
+    margin: 0.5rem 1rem 0;
   }
   .licno p {
     color: var(--c-teget-blagi);
+  }
+  /* Kada je obrazovanje sakriveno, kartica zauzima celu širinu: fotografija levo, tekst desno. */
+  @media (min-width: 56em) {
+    .licno--samo {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.5rem, 0.5rem + 3vw, 3.5rem);
+      padding: 1rem;
+    }
+    .licno--samo .licno__tekst {
+      margin: 0 clamp(1rem, 3vw, 3rem) 0 0;
+    }
   }
 </style>

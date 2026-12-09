@@ -24,6 +24,7 @@ const shema = {
     nadnaslov={s.uvod.nadnaslov}
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
+    poravnato
     putanja={[{ naziv: 'Rad sa mnom', link: '/rad-sa-mnom/' }, { naziv: 'Individualne sesije' }]}
   >
     <a href={sajt.zakazivanje.link} class="dugme" data-prati="booking_click" data-mesto="individualne-vrh">
@@ -71,7 +72,10 @@ const shema = {
 
       <div class="detalji" data-otkrij>
         <h2 class="detalji__naslov">{s.detalji.naslov}</h2>
-        <dl class="detalji__lista">
+        <dl
+          class="detalji__lista"
+          style={[2, 3, 4].map((k) => `--k${k}:${Math.max(1, Math.min(k, s.detalji.stavke.length))}`).join(';')}
+        >
           {
             s.detalji.stavke.map((d) => (
               <div>
@@ -161,14 +165,21 @@ const shema = {
     gap: 1.5rem 2rem;
     margin: 0;
   }
+  /* Broj kolona prati broj stavki (--k2, --k3, --k4 = najviše 2, 3, 4 kolone),
+     pa stavke uvek popune ceo okvir, koliko god da ih ima. */
   @media (min-width: 40em) {
     .detalji__lista {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--k2, 2), minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 48em) {
+    .detalji__lista {
+      grid-template-columns: repeat(var(--k3, 3), minmax(0, 1fr));
     }
   }
   @media (min-width: 64em) {
     .detalji__lista {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--k4, 4), minmax(0, 1fr));
     }
   }
   .detalji__lista dt {

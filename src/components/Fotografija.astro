@@ -36,6 +36,24 @@ const {
 const fajl = nadjiSliku(slika);
 const sirine = [360, 540, 720, 960, 1280, 1600].filter((s) => !fajl || s <= fajl.width);
 if (fajl && sirine.length === 0) sirine.push(fajl.width);
+
+// Kada je fotografija šira od okvira (npr. položena 3:2 u kvadratu), okvir prikazuje samo njen
+// srednji deo, pa je cela slika na ekranu šira od okvira. Bez ove ispravke pregledač bira premalu
+// verziju i fotografija izgleda mutno. Zato se `sizes` uvećava za isti odnos.
+// `odnos` stiže kao "4/5" ili kao decimalni broj ("0.8000").
+const [oa, ob = 1] = (oblik === 'krug' ? '1/1' : String(odnos)).split('/').map(Number);
+const odnosOkvira = oa > 0 && ob > 0 ? oa / ob : undefined;
+const uvecanje = fajl && odnosOkvira ? Math.max(1, fajl.width / fajl.height / odnosOkvira) : 1;
+const sizesTacno =
+  uvecanje > 1.05
+    ? sizes
+        .split(',')
+        .map((deo) => {
+          const m = deo.trim().match(/^(\(.*\)\s+)?(.+)$/);
+          return m ? `${m[1] ?? ''}calc(${m[2]} * ${uvecanje.toFixed(2)})` : deo.trim();
+        })
+        .join(', ')
+    : sizes;
 ---
 
 <figure class:list={['foto', `foto--${oblik}`, klasa]} style={`--odnos:${odnos}`}>
@@ -47,7 +65,7 @@ if (fajl && sirine.length === 0) sirine.push(fajl.width);
         formats={["avif", "webp"]}
         fallbackFormat="jpg"
         widths={sirine}
-        sizes={sizes}
+        sizes={sizesTacno}
         priority={prioritet}
         loading={prioritet ? 'eager' : 'lazy'}
         decoding={prioritet ? 'sync' : 'async'}

@@ -42,6 +42,7 @@
     ]
   },
   "obrazovanje": {
+    "prikazi": false,
     "nadnaslov": "Obrazovanje i iskustvo",
     "naslov": "Znanje na koje se oslanjam",
     "stavke": [

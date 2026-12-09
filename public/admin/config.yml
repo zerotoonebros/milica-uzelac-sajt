@@ -406,6 +406,7 @@ collections:
             name: obrazovanje
             widget: object
             fields:
+              - { label: Prikaži na stranici, name: prikazi, widget: boolean, default: true, hint: 'Isključeno: lista se ne prikazuje, a tekstovi ostaju sačuvani. Deo „Kada ne radim…“ ostaje vidljiv.' }
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov, name: naslov, widget: string }
               - { label: Stavke, name: stavke, widget: list, field: { label: Stavka, name: stavka, widget: string } }
@@ -565,7 +566,9 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov (H1), name: naslov, widget: string }
-              - { label: Uvodni tekst, name: tekst, widget: text }
+              - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Prazan red pravi novi pasus.' }
+              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Stoji desno od teksta i prati ga pri skrolovanju. Uspravna (4:5) ili položena (3:2); prikazuje se cela, bez sečenja.' }
+              - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string, required: false }
           - label: Naredne radionice
             name: naredne
             widget: object
