@@ -1,6 +1,30 @@
 # What is left to do
 
-Status as of **23 Nov 2026**. Tick items off as they are done. Details for every item are in the guide named next to it.
+Status as of **9 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+
+## Where we left off (9 Dec)
+
+The client has put in most of her content: workshops (one open for 22 Dec, six held), nine blog posts, four testimonials with real names, her story and mission texts, the announcement bar, and 23 photos. She publishes by herself with **Publish Changes**.
+
+Design changes made and published on 9 Dec (three deploys, 45 credits):
+
+- **Moja misija:** the quote is in Jost, regular, upright; justified from tablet width up, centered on phones.
+- **O meni:** education list hidden by a switch (panel: Stranice → O meni → Obrazovanje i iskustvo → Prikaži na stranici); story photo 30% bigger, top left, follows the text; text justified; blue circle and leaf removed; handwritten line on one row.
+- **Individualne sesije:** intro in paragraphs and justified; "Cena" removed from Praktične informacije.
+- **Grupne radionice:** intro in paragraphs and justified; photo slot on the right that follows the text (panel: Stranice → Grupne radionice (pregled) → Vrh stranice → Fotografija). **Shows a placeholder illustration on the live site until she uploads a photo.**
+- **Utisci:** testimonial text in Jost; the large one justified.
+- **All pages:** the intro text respects paragraphs from the panel; photos wider than their frame load at a sharp size.
+
+Still open, checked in the repository on 9 Dec:
+
+- Contact e-mail is still `kontakt@tvojdomen.rs` (visible on the live site); phone empty; social links generic.
+- Intro call length and price still "Upiši…" (Zakazivanje page).
+- Privacy policy placeholders and the lawyer review.
+- The 22 Dec workshop still has the old address `/granice-bez-grize-savesti/`; rename before Google indexing is switched on.
+- Testimonials: confirm each person's consent.
+- "Kada ne radim…" on O meni has no photo yet.
+- Booking calendar link and GTM ID are empty; Brevo not confirmed.
+- **Domain** (section 4) and the **hosting path decision** (section 6) are the next big step.
 
 **Where things stand:** the site is built, live as a preview at **https://milica-uzelac.netlify.app**, stored in the **public** GitHub repository `zerotoonebros/milica-uzelac-sajt`, and publishes automatically on every push. It is hidden from Google. All content is draft. The client can sign in to the editing panel and publish on her own.
 
@@ -84,10 +108,10 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 - [ ] **Mission, values, vision** — "Moja misija" page.
 - [ ] **Individual sessions** — length, format, rhythm, price (four "Upiši…" placeholders), and the FAQ answers, especially cancellation terms.
 - [ ] **Intro call** — length and whether it is free.
-- [ ] **Workshops** — replace or delete the two invented examples.
+- [x] **Workshops** — done by the client (seen 9 Dec): seven real entries, none marked as example.
 - [ ] **Programs** — replace or delete the three invented examples.
 - [ ] **Testimonials** — replace the four invented ones with real ones (with each person's consent) or delete them. **They must not go live as they are.**
-- [ ] **Blog** — edit, replace or delete the three draft articles.
+- [x] **Blog** — done by the client (seen 9 Dec): nine posts.
 - [ ] **All other texts** — home page, "Rad sa mnom", "Programi", contact, booking, footer.
 - [ ] **SEO titles and descriptions** — review the ones I wrote for each page.
 
@@ -162,8 +186,8 @@ grep -rniE "upiši|upisati|tvojdomen|primer: true" src/content
 
 ## 8. Not verified yet — worth knowing
 
-- Whether **Save** in the panel really skips a deploy, as designed. (**Save and Publish** is confirmed to trigger one, for you on 19 Nov and for the client on 20 Nov.)
-- Uploading a photo through the panel on the live site.
+- ~~Whether **Save** in the panel really skips a deploy~~ — confirmed: her saves arrive as `[skip ci]` commits and go live only with **Publish Changes**.
+- ~~Uploading a photo through the panel~~ — confirmed: 23 photos uploaded by the client.
 - Confirmation e-mails and newsletter sign-up against the real Brevo service.
 - The "booking completed" analytics event.
 - Speed with the client's real photos (current scores were measured without photos).
