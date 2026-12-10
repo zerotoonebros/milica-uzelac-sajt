@@ -8,10 +8,10 @@
   },
   "kontakt": {
     "seo_naslov": "Kontakt — piši mi",
-    "seo_opis": "Imaš pitanje o coachingu, radionicama ili programima? Pošalji poruku Milici Uzelac — odgovaram lično, najčešće u roku od dva radna dana.",
+    "seo_opis": "Imaš pitanje o coachingu, radionicama ili programima? Pošalji poruku Milici Uzelac, odgovaram lično, najčešće u roku od dva radna dana.",
     "nadnaslov": "Kontakt",
     "naslov": "Tu sam za *tvoja pitanja*",
-    "tekst": "Piši mi ako imaš pitanje o načinu rada, radionicama ili programima — ili ako samo nisi sigurna odakle da kreneš.",
+    "tekst": "Piši mi ako imaš pitanje o načinu rada, radionicama ili programima, ili ako samo nisi sigurna odakle da kreneš.",
     "forma_naslov": "Pošalji poruku",
     "strana_naslov": "Drugi načini da se čujemo",
     "vreme_odgovora": "Odgovaram lično, najčešće u roku od dva radna dana."
@@ -30,9 +30,21 @@
       "Predlog sledećih koraka — odluka je uvek tvoja"
     ],
     "detalji": [
-      { "ikona": "sat", "naziv": "Trajanje", "vrednost": "Upiši trajanje (npr. 30 minuta)" },
-      { "ikona": "mesto", "naziv": "Gde", "vrednost": "Online (video poziv)" },
-      { "ikona": "srce", "naziv": "Cena", "vrednost": "Upiši (npr. besplatno)" }
+      {
+        "ikona": "sat",
+        "naziv": "Trajanje",
+        "vrednost": "Upiši trajanje (npr. 30 minuta)"
+      },
+      {
+        "ikona": "mesto",
+        "naziv": "Gde",
+        "vrednost": "Online (video poziv)"
+      },
+      {
+        "ikona": "srce",
+        "naziv": "Cena",
+        "vrednost": "Upiši (npr. besplatno)"
+      }
     ],
     "kalendar_naslov": "Izaberi termin",
     "kalendar_tekst": "Kalendar se otvara u prozoru ispod. Izaberi dan i vreme koji ti odgovaraju — potvrda stiže na e-mail.",
