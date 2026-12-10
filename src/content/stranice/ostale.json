@@ -33,21 +33,21 @@
       {
         "ikona": "sat",
         "naziv": "Trajanje",
-        "vrednost": "Upiši trajanje (npr. 30 minuta)"
+        "vrednost": "30 minuta"
       },
       {
         "ikona": "mesto",
-        "naziv": "Gde",
-        "vrednost": "Online (video poziv)"
+        "naziv": "Gde i kako",
+        "vrednost": "Telefonski razgovor"
       },
       {
         "ikona": "srce",
         "naziv": "Cena",
-        "vrednost": "Upiši (npr. besplatno)"
+        "vrednost": "besplatno"
       }
     ],
     "kalendar_naslov": "Izaberi termin",
-    "kalendar_tekst": "Kalendar se otvara u prozoru ispod. Izaberi dan i vreme koji ti odgovaraju — potvrda stiže na e-mail.",
+    "kalendar_tekst": "Kalendar se otvara u prozoru ispod. Izaberi dan i vreme koji ti odgovaraju i potvrda stiže na e-mail.",
     "forma_naslov": "Zatraži termin",
     "forma_tekst": "Ostavi podatke i termine koji ti odgovaraju. Javiću ti se sa potvrdom."
   },
