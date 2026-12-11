@@ -24,4 +24,4 @@ Pre povratka na posao, neophodno je napraviti analizu koliko je posao na koji se
 
 Povratak na posao nije samo pitanje organizacije vremena, već i ponovnog **povezivanja sa profesionalnim identitetom**. Majčinstvo ne mora da bude kraj jedne karijerne priče, niti razlog za odustajanje od profesionalnih ambicija. Ono može biti prilika da zastanemo i zapitamo se kakav život želimo da gradimo u budućnosti.
 
-Povratak sa porodiljskog odsustva je možda i najkompleksniji trenutak na ženskom karijernom putu. Ako ti je važno da ovo prođeš sa nekim ko može da razume sve tvoje želje, ambicije i emocije, tu sam da ti pružim podršku i prostor za rast. Sa saradnju sa mnom [zakaži uvodni razgovor](/zakazivanje/).
+Povratak sa porodiljskog odsustva je možda i najkompleksniji trenutak na ženskom karijernom putu. Ako ti je važno da ovo prođeš sa nekim ko može da razume sve tvoje želje, ambicije i emocije, tu sam da ti pružim podršku i prostor za rast. Za saradnju sa mnom [zakaži uvodni razgovor](/zakazivanje/).
