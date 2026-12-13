@@ -1,6 +1,33 @@
 # What is left to do
 
-Status as of **9 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+Status as of **13 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+
+## Where we left off (13 Dec)
+
+Two batches of changes from the client, published on 13 Dec in one deploy (commit 071a5ce). She has not seen them yet; expect a round of feedback.
+
+- **Početna:** hero portrait sharper and larger, same gap to the text as to the screen edge; light-blue shape lower and more visible; leaf and squiggle removed.
+- **Utisci:** every testimonial justified, new ones too.
+- **O meni:** story photo fills its column (it can be taller than a low laptop screen; she drew it that way).
+- **Moja misija:** intro sentence on one line; quote 56rem wide; Vizija text justified.
+- **Individualne sesije:** round photo on the right that follows the text (panel: Stranice → Individualne sesije → Vrh stranice → Fotografija). **Placeholder illustration until she uploads a photo.**
+- **Grupne radionice:** photo fills its column, up to the text. **Still a placeholder until she uploads a photo.**
+- **Rad sa mnom:** oval slot for a landscape photo (panel: Stranice → Rad sa mnom (pregled) → Vrh stranice → Fotografija). **Placeholder until she uploads a photo.**
+- **Logo:** her MU logo as a white circle in the header and footer, cut from the 500 px PNG she sent (`src/assets/brend/logo-mu.png`). The browser tab icon and the sharing image still use the old mark.
+- **Text, all pages:** every Enter in a panel text field starts a new paragraph; `**word**` makes bold in the regular page texts; blog posts justified.
+- **Whole-site justified text, on trial:** switch in the panel, Podešavanja → Opšta podešavanja → Izgled teksta. Applies from tablet width up; phones stay left-aligned. Narrow columns (testimonial cards, Vrednosti) show gaps between words because browsers do not hyphenate Serbian.
+
+How she sends changes now: an e-mail with numbered items and a screenshot per number, pasted here as is.
+
+Still open, checked in the repository on 13 Dec:
+
+- Done since 9 Dec: contact e-mail, Instagram, LinkedIn and TikTok links, the "Kada ne radim…" photo.
+- Phone is empty (fine if she does not want one shown).
+- Privacy policy placeholders and the lawyer review.
+- The 22 Dec workshop still has the old address `/granice-bez-grize-savesti/`.
+- Testimonials: confirm each person's consent.
+- Booking calendar link and GTM ID are empty; Brevo not confirmed.
+- **Domain** (section 4) and the **hosting path decision** (section 6) are still the next big step.
 
 ## Where we left off (9 Dec)
 
