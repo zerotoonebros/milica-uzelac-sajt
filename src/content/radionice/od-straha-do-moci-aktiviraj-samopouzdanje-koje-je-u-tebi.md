@@ -4,10 +4,10 @@ opis: |-
   Strah te ne zaustavlja.
   Zaustavlja te priča o sebi u koju si poverovala.
 
-  „Nisam dovoljno dobra.“
-  „Šta će drugi misliti?“
-  „Nije pravo vreme.“
-  „Možda kasnije…“
+  *Nisam dovoljno dobra.*
+  *Šta će drugi misliti?*
+  *Nije pravo vreme.*
+  *Možda kasnije…*
 
   A istina je:
 
