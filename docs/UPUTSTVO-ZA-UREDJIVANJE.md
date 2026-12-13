@@ -123,8 +123,8 @@ Radi u tekstovima na stranicama (uvodni tekstovi, pasusi, stavke lista, utisci).
 | Portret na početnoj i na „O meni“ | Uspravan, 4:5 (npr. 1600 × 2000 px) |
 | „O meni“ na početnoj, „Vizija“ | Kvadrat (npr. 1600 × 1600 px) |
 | Krug na vrhu „Individualne sesije“ | Kvadrat (npr. 1200 × 1200 px), lice u sredini |
-| Oval na vrhu „Rad sa mnom“ | Položen, 3:2 (npr. 1500 × 1000 px); uglovi se ne vide, važan deo u sredini |
-| Fotografija na vrhu „Grupne radionice“ | Uspravan 4:5 ili položen 3:2; prikazuje se cela |
+| Oval na vrhu „Rad sa mnom“ | Položen, 3:2 (npr. 1500 × 1000 px); uglovi se ne vide, važan deo u sredini. Dok fotografija nije dodata, ovog mesta na stranici nema. Dodaje se ovde: Stranice → Rad sa mnom (pregled) → Vrh stranice → Fotografija |
+| Fotografija na vrhu „Grupne radionice“ | Uspravan 4:5 ili položen 3:2; prikazuje se cela. Dok fotografija nije dodata, ovog mesta na stranici nema. Dodaje se ovde: Stranice → Grupne radionice (pregled) → Vrh stranice → Fotografija |
 | Vizual radionice | Uspravan, 4:5, **1080 × 1350 px** (kao objava na Instagramu). Prikazuje se ceo, ništa se ne seče. Kvadrat 1080 × 1080 se takođe prikazuje ceo. |
 | Naslovna slika bloga i programa | Položen, 3:2 ili 16:9 (npr. 2000 × 1333 px) |
 | Slika za deljenje na mrežama | 1200 × 630 px |

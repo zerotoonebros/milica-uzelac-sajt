@@ -3,8 +3,13 @@ import Osnovni from '../../layouts/Osnovni.astro';
 import UvodStranice from '../../components/UvodStranice.astro';
 import Ikona from '../../components/Ikona.astro';
 import Fotografija from '../../components/Fotografija.astro';
-import { sajt, mdRed } from '../../lib/sajt';
+import { sajt, mdRed, nadjiSliku } from '../../lib/sajt';
 import s from '../../content/stranice/rad-sa-mnom.json';
+
+// Mesto za ovalnu fotografiju je sakriveno dok fotografija nije dodata u panelu
+// (Stranice → Rad sa mnom (pregled) → Vrh stranice → Fotografija). Čim se doda, oval se sam pojavi
+// desno od teksta. Želja klijentkinje, 13. dec 2026: bez ilustracije „Mesto za fotografiju“.
+const imaSliku = Boolean(nadjiSliku(s.uvod.slika));
 ---
 
 <Osnovni naslov={s.seo.naslov} opis={s.seo.opis}>
@@ -13,6 +18,7 @@ import s from '../../content/stranice/rad-sa-mnom.json';
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
     bezLista
+    bezStrane={!imaSliku}
     putanja={[{ naziv: 'Rad sa mnom' }]}
   >
     <div slot="strana" class="uvod-oval" data-otkrij>

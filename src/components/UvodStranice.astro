@@ -23,6 +23,8 @@ interface Props {
   oblici?: boolean;
   /** Uža kolona — poravnata sa tekstom članka */
   uzak?: boolean;
+  /** Sakriva slot „strana“ (npr. dok fotografija nije dodata u panelu), pa tekst ide preko cele širine */
+  bezStrane?: boolean;
 }
 const {
   nadnaslov,
@@ -37,11 +39,12 @@ const {
   centrirano = false,
   oblici = true,
   uzak = false,
+  bezStrane = false,
 } = Astro.props;
 
 const pasusi = uPasuse(uvod);
 // Slot „strana“: sadržaj desno od naslova i teksta (npr. fotografija) koji prati tekst pri skrolovanju.
-const imaStranu = Astro.slots.has('strana');
+const imaStranu = Astro.slots.has('strana') && !bezStrane;
 
 const shema = {
   '@context': 'https://schema.org',

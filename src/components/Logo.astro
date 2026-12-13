@@ -1,10 +1,13 @@
 ---
 // Logo: znak + ime + podnaslov. Varijante: horizontalna (zaglavlje) i vertikalna (podnožje).
-// Znak je logo klijentkinje (monogram MU), isečen u krug sa belom pozadinom — od 13. dec 2026.
-// Izvor: src/assets/brend/logo-mu.png (kvadrat 502 px; krug pravi CSS). Za novi logo zameniti taj fajl.
-import { Image } from 'astro:assets';
+// Znak je monogram klijentkinje (slova MU), bez pozadine: stoji direktno na boji stranice.
+// Od 13. dec 2026. je vektor (src/assets/brend/logo-mu.svg), pa je oštar na svakom ekranu i uvećanju.
+// Napravljen je od njenog PNG logoa (src/assets/brend/logo-mu.png, 502 px): uklonjeni su ime ispisano
+// rukopisom preko slova i slogan ispod, deo slova U koji je ime prekidalo je spojen, a slova su
+// pretvorena u krive. Za novi logo: tražiti SVG/PDF od dizajnera i zameniti logo-mu.svg
+// (jedan <svg class="logo__znak" fill="currentColor">, isečen tačno na slova).
 import { sajt } from '../lib/sajt';
-import znak from '../assets/brend/logo-mu.png';
+import znak from '../assets/brend/logo-mu.svg?raw';
 
 interface Props {
   varijanta?: 'horizontalni' | 'vertikalni';
@@ -16,7 +19,7 @@ const { varijanta = 'horizontalni', podnaslov = true, tamnaPozadina = false, cla
 ---
 
 <span class:list={['logo', `logo--${varijanta}`, { 'logo--tamna': tamnaPozadina }, klasa]}>
-  <Image src={znak} alt="" width={144} height={144} class="logo__znak" loading="eager" decoding="async" />
+  <Fragment set:html={znak} />
   <span class="logo__tekst">
     <span class="logo__ime">{sajt.naziv}</span>
     {podnaslov && <span class="logo__podnaslov">{sajt.podnaslov}</span>}
@@ -34,17 +37,16 @@ const { varijanta = 'horizontalni', podnaslov = true, tamnaPozadina = false, cla
   .logo--tamna {
     color: var(--c-bez);
   }
-  /* Krug je visok koliko i tekst pored njega (ime + podnaslov), da stoje u ravni. */
-  .logo__znak {
+  /* Monogram zauzima istu širinu kao raniji beli krug (2.6rem), pa se zaglavlje ne pomera.
+     Boja je plava iz njenog logoa; na tamnoj pozadini (podnožje) uzima boju teksta. */
+  .logo :global(.logo__znak) {
     flex: none;
     width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 1px var(--c-linija);
+    height: auto;
+    color: #42567b;
   }
-  .logo--tamna .logo__znak {
-    box-shadow: none;
+  .logo--tamna :global(.logo__znak) {
+    color: inherit;
   }
   .logo__tekst {
     display: grid;
@@ -71,9 +73,8 @@ const { varijanta = 'horizontalni', podnaslov = true, tamnaPozadina = false, cla
     text-align: center;
     gap: 0.9rem;
   }
-  .logo--vertikalni .logo__znak {
+  .logo--vertikalni :global(.logo__znak) {
     width: 3.75rem;
-    height: 3.75rem;
   }
   .logo--vertikalni .logo__ime {
     font-size: 2.1rem;

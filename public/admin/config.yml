@@ -474,7 +474,7 @@ collections:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov (H1), name: naslov, widget: string }
               - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
-              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Stoji desno od teksta u ovalnom okviru. Položena fotografija (odnos 3:2, npr. 1500 × 1000 px); uglovi se ne vide, pa važan deo treba da bude u sredini.' }
+              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Dok je ovo polje prazno, na stranici nema mesta za fotografiju. Čim dodaš fotografiju, pojaviće se desno od teksta u ovalnom okviru. Položena fotografija (odnos 3:2, npr. 1500 × 1000 px); uglovi se ne vide, pa važan deo treba da bude u sredini.' }
               - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string, required: false }
           - label: Načini rada
             name: opcije
@@ -571,7 +571,7 @@ collections:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov (H1), name: naslov, widget: string }
               - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
-              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Stoji desno od teksta i prati ga pri skrolovanju. Uspravna (4:5) ili položena (3:2); prikazuje se cela, bez sečenja.' }
+              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Dok je ovo polje prazno, na stranici nema mesta za fotografiju. Čim dodaš fotografiju, pojaviće se desno od teksta i pratiće ga pri skrolovanju. Uspravna (4:5) ili položena (3:2); prikazuje se cela, bez sečenja.' }
               - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string, required: false }
           - label: Naredne radionice
             name: naredne

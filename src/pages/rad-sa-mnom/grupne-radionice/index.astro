@@ -9,7 +9,9 @@ import { mdRed, nadjiSliku } from '../../../lib/sajt';
 import s from '../../../content/stranice/grupne-radionice.json';
 
 // Okvir fotografije prati njen stvarni odnos (između 4:5 i 3:2), pa se ništa ne seče.
-// Dok fotografija nije dodata u panelu, prikazuje se ilustracija-mesto u odnosu 4:5.
+// Dok fotografija nije dodata u panelu (Stranice → Grupne radionice (pregled) → Vrh stranice →
+// Fotografija), mesto za nju je sakriveno i tekst ide sam; čim se doda, pojavi se desno od teksta.
+// Želja klijentkinje, 13. dec 2026: bez ilustracije „Mesto za fotografiju“.
 const fajlSlike = nadjiSliku(s.uvod.slika);
 const odnosSlike = fajlSlike ? Math.min(3 / 2, Math.max(4 / 5, fajlSlike.width / fajlSlike.height)) : 4 / 5;
 
@@ -29,6 +31,7 @@ const prosle = sve
     uvod={s.uvod.tekst}
     poravnato
     bezLista
+    bezStrane={!fajlSlike}
     putanja={[{ naziv: 'Rad sa mnom', link: '/rad-sa-mnom/' }, { naziv: 'Grupne radionice' }]}
   >
     <div slot="strana" class="uvod-foto" style={`--odnos-slike:${odnosSlike.toFixed(4)}`} data-otkrij>
