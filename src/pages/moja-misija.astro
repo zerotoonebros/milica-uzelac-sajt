@@ -12,13 +12,14 @@ import s from '../content/stranice/moja-misija.json';
     nadnaslov={s.uvod.nadnaslov}
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
+    uvodSirok
     putanja={[{ naziv: 'Moja misija' }]}
   />
 
   <section class="sekcija sekcija--mala tamna izjava" aria-label="Izjava o misiji">
-    <div class="omot omot--tekst" data-otkrij>
+    <div class="omot izjava__omot" data-otkrij>
       <span class="izjava__znak"><Ikona naziv="navodnici" velicina={44} /></span>
-      <p class="izjava__tekst">{s.izjava.tekst}</p>
+      <p class="izjava__tekst" set:html={mdRed(s.izjava.tekst)} />
       <span class="rukopis izjava__potpis">{s.izjava.potpis}</span>
     </div>
   </section>
@@ -37,7 +38,7 @@ import s from '../content/stranice/moja-misija.json';
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3>{v.naslov}</h3>
-              <p>{v.tekst}</p>
+              <p set:html={mdRed(v.tekst)} />
             </li>
           ))
         }
@@ -46,7 +47,7 @@ import s from '../content/stranice/moja-misija.json';
   </section>
 
   <section class="sekcija sekcija--nebo" aria-labelledby="vizija-naslov">
-    <div class="omot dvodelno dvodelno--obrnuto">
+    <div class="omot dvodelno dvodelno--obrnuto vizija">
       <div data-otkrij>
         <Fotografija slika={s.vizija.slika} alt={s.vizija.slika_alt} oblik="meko" odnos="1/1" sablon={4} />
       </div>
@@ -63,10 +64,13 @@ import s from '../content/stranice/moja-misija.json';
   .izjava {
     text-align: center;
   }
+  /* Izjava je šira od običnog teksta (56rem umesto 44rem), da ima manje redova i manje skrolovanja
+     — želja klijentkinje, 13. dec 2026. */
   .izjava .omot {
     display: grid;
     justify-items: center;
     gap: 1.25rem;
+    max-width: calc(56rem + 2 * var(--r-ivica));
   }
   .izjava__znak {
     color: var(--c-kajsija);
@@ -87,6 +91,11 @@ import s from '../content/stranice/moja-misija.json';
   }
   .izjava__potpis {
     margin-top: 0.25rem;
+  }
+  @media (min-width: 48em) {
+    .vizija :global(.tekst) {
+      text-align: justify;
+    }
   }
   .vrednosti {
     display: grid;

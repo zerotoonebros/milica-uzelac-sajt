@@ -58,10 +58,37 @@ export function nadjiSliku(putanja?: string | null): ImageMetadata | undefined {
 /* ---------- Tekst ---------- */
 marked.setOptions({ gfm: true, breaks: false });
 
-/** Markdown u HTML (pasusi, liste, linkovi). */
+/** Običan tekst iz panela podeljen u pasuse: svaki Enter (jedan ili više) počinje novi pasus.
+    Tako razmak između pasusa na sajtu izgleda isto kao u polju u panelu. */
+export function pasusi(tekst?: string | null): string[] {
+  return (tekst ?? '')
+    .split(/[\r\n]+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/** Red koji u Markdown-u nije običan pasus: stavka liste, naslov, citat, tabela, uvučen red. */
+const posebanRed = (red: string) => /^\s*([-*+]\s|\d+[.)]\s|#{1,6}\s|>|\||```|~~~)/.test(red) || /^\s{2,}\S/.test(red);
+
+/** Jedan Enter između dva obična reda postaje prazan red, tj. novi pasus (Markdown bi ih inače
+    spojio u isti pasus). Liste, naslovi i namerni prelomi reda (dva razmaka ili \\ na kraju) ostaju. */
+function enterKaoPasus(tekst: string): string {
+  const redovi = tekst.replace(/\r\n?/g, '\n').split('\n');
+  const izlaz: string[] = [];
+  redovi.forEach((red, i) => {
+    izlaz.push(red);
+    const sledeci = redovi[i + 1];
+    if (sledeci === undefined || !red.trim() || !sledeci.trim()) return;
+    if (posebanRed(red) || posebanRed(sledeci) || /( {2}|\\)$/.test(red)) return;
+    izlaz.push('');
+  });
+  return izlaz.join('\n');
+}
+
+/** Markdown u HTML (pasusi, liste, linkovi). Svaki Enter u panelu je novi pasus. */
 export function md(tekst?: string | null): string {
   if (!tekst) return '';
-  return marked.parse(tekst, { async: false }) as string;
+  return marked.parse(enterKaoPasus(tekst), { async: false }) as string;
 }
 
 /** Markdown u jednom redu — *kurziv* u naslovima postaje naglašena reč. */

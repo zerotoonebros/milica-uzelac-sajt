@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Ikona from './Ikona.astro';
+import { pasusi, mdRed } from '../lib/sajt';
 
 interface Props {
   utisak: CollectionEntry<'utisci'>;
@@ -14,7 +15,7 @@ const tekst = (utisak.body ?? '').trim();
 <figure class:list={['utisak', { 'utisak--veliki': veliki }]}>
   <span class="utisak__znak"><Ikona naziv="navodnici" velicina={veliki ? 40 : 30} /></span>
   <blockquote class="utisak__tekst">
-    {tekst.split(/\n{2,}/).map((pasus) => <p>{pasus}</p>)}
+    {pasusi(tekst).map((pasus) => <p set:html={mdRed(pasus)} />)}
   </blockquote>
   <figcaption class="utisak__potpis">
     <span class="utisak__ime">{u.ime}</span>
@@ -50,10 +51,11 @@ const tekst = (utisak.body ?? '').trim();
     font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.5rem);
     line-height: 1.6;
   }
-  /* Istaknuti utisak je obostrano poravnat od tableta naviše. Male kartice nisu:
-     u uskim kolonama bi ostajale velike praznine između reči. */
+  /* Svi utisci su obostrano poravnati od tableta naviše — i istaknuti i male kartice, na početnoj
+     i na stranici Utisci (želja klijentkinje, 13. dec 2026). Važi samo od sebe i za svaki novi utisak.
+     Na telefonu ostaje levo poravnanje: redovi su prekratki i ostajale bi velike praznine. */
   @media (min-width: 48em) {
-    .utisak--veliki .utisak__tekst {
+    .utisak__tekst {
       text-align: justify;
     }
   }

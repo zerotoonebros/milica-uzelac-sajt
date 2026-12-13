@@ -2,7 +2,8 @@
 import Osnovni from '../../layouts/Osnovni.astro';
 import UvodStranice from '../../components/UvodStranice.astro';
 import Ikona from '../../components/Ikona.astro';
-import { sajt } from '../../lib/sajt';
+import Fotografija from '../../components/Fotografija.astro';
+import { sajt, mdRed } from '../../lib/sajt';
 import s from '../../content/stranice/rad-sa-mnom.json';
 ---
 
@@ -11,8 +12,21 @@ import s from '../../content/stranice/rad-sa-mnom.json';
     nadnaslov={s.uvod.nadnaslov}
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
+    bezLista
     putanja={[{ naziv: 'Rad sa mnom' }]}
-  />
+  >
+    <div slot="strana" class="uvod-oval" data-otkrij>
+      <Fotografija
+        slika={s.uvod.slika}
+        alt={s.uvod.slika_alt}
+        oblik="oval"
+        odnos="3/2"
+        sizes="(min-width: 56em) min(42vw, 34rem), 92vw"
+        sablon={3}
+        prioritet
+      />
+    </div>
+  </UvodStranice>
 
   <section class="sekcija sekcija--bez-vrha" aria-label="Načini rada">
     <div class="omot mreza mreza--2">
@@ -27,10 +41,10 @@ import s from '../../content/stranice/rad-sa-mnom.json';
                 {opcija.naslov}
               </a>
             </h2>
-            <p class="uvod">{opcija.tekst}</p>
+            <p class="uvod" set:html={mdRed(opcija.tekst)} />
             <ul class="kvacice">
               {opcija.stavke.map((stavka) => (
-                <li>{stavka}</li>
+                <li set:html={mdRed(stavka)} />
               ))}
             </ul>
             <span class="link-strelica opcija__vise" aria-hidden="true">
@@ -46,7 +60,7 @@ import s from '../../content/stranice/rad-sa-mnom.json';
     <div class="omot nedoumica" data-otkrij>
       <div class="stog stog--mali">
         <h2 id="nedoumica-naslov">{s.nedoumica.naslov}</h2>
-        <p class="uvod">{s.nedoumica.tekst}</p>
+        <p class="uvod" set:html={mdRed(s.nedoumica.tekst)} />
       </div>
       <a href={sajt.zakazivanje.link} class="dugme" data-prati="booking_click" data-mesto="rad-sa-mnom">
         {sajt.zakazivanje.tekst_dugmeta}
@@ -57,6 +71,19 @@ import s from '../../content/stranice/rad-sa-mnom.json';
 </Osnovni>
 
 <style>
+  /* Ovalna fotografija desno od uvodnog teksta (dodata 13. dec 2026): položena, odnos 3:2 */
+  .uvod-oval {
+    width: min(100%, 32rem);
+    margin-inline: auto;
+  }
+  .uvod-oval :global(.foto) {
+    box-shadow: var(--senka-2);
+  }
+  @media (min-width: 56em) {
+    .uvod-oval {
+      width: 100%;
+    }
+  }
   .opcija {
     gap: 1.25rem;
     padding: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem);

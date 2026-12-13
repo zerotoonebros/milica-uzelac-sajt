@@ -27,7 +27,7 @@ const godina = new Date().getFullYear();
       <div class="omot poziv__unutra" data-otkrij>
         <span class="rukopis" aria-hidden="true">Tvoj red je.</span>
         <h2 id="poziv-naslov" set:html={mdRed(sajt.futer.cta_naslov)} />
-        <p class="uvod">{sajt.futer.cta_tekst}</p>
+        <p class="uvod" set:html={mdRed(sajt.futer.cta_tekst)} />
         <a href={sajt.zakazivanje.link} class="dugme" data-prati="booking_click" data-mesto="poziv-podnozje">
           {sajt.zakazivanje.tekst_dugmeta}
           <Ikona naziv="strelica" />
@@ -47,7 +47,7 @@ const godina = new Date().getFullYear();
             <h2 id="futer-poruka-naslov" class="podnozje__naslov">
               {sajt.futer.poruka_naslov}
             </h2>
-            <p class="podnozje__opis">{sajt.futer.poruka_tekst}</p>
+            <p class="podnozje__opis" set:html={mdRed(sajt.futer.poruka_tekst)} />
             <KontaktForma id="futer-poruka" mesto="podnozje" />
           </section>
         )
@@ -56,7 +56,7 @@ const godina = new Date().getFullYear();
       <section class="podnozje__blok podnozje__blok--newsletter" aria-labelledby="futer-newsletter-naslov">
         <span class="nadnaslov">Newsletter</span>
         <h2 id="futer-newsletter-naslov" class="podnozje__naslov">{sajt.futer.newsletter_naslov}</h2>
-        <p class="podnozje__opis">{sajt.futer.newsletter_tekst}</p>
+        <p class="podnozje__opis" set:html={mdRed(sajt.futer.newsletter_tekst)} />
         <NewsletterForma id="futer-newsletter" mesto="podnozje" />
 
         <div class="podnozje__mreze">

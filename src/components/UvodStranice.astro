@@ -1,7 +1,7 @@
 ---
 // Zaglavlje unutrašnjih stranica: putanja (breadcrumbs), naslov H1 i uvodni tekst.
 import Oblik from './Oblik.astro';
-import { mdRed, apsolutni } from '../lib/sajt';
+import { mdRed, apsolutni, pasusi as uPasuse } from '../lib/sajt';
 
 interface Props {
   nadnaslov?: string | null;
@@ -11,8 +11,10 @@ interface Props {
   /** Bez plavog lista u donjem desnom uglu */
   bezLista?: boolean;
   naslov: string;
-  /** Uvodni tekst. Prazan red u panelu pravi novi pasus, a Enter novi red. */
+  /** Uvodni tekst. Svaki Enter u panelu (jedan ili više) počinje novi pasus. */
   uvod?: string | null;
+  /** Širi uvodni tekst (do 52rem umesto 40rem), da kratka rečenica stane u jedan red */
+  uvodSirok?: boolean;
   /** Uvodni tekst poravnat obostrano (od tableta naviše) */
   poravnato?: boolean;
   /** Putanja do stranice, bez početne: [{ naziv, link }] */
@@ -29,6 +31,7 @@ const {
   bezLista = false,
   naslov,
   uvod,
+  uvodSirok = false,
   poravnato = false,
   putanja = [],
   centrirano = false,
@@ -36,10 +39,7 @@ const {
   uzak = false,
 } = Astro.props;
 
-const pasusi = (uvod ?? '')
-  .split(/\n\s*\n/)
-  .map((p) => p.trim())
-  .filter(Boolean);
+const pasusi = uPasuse(uvod);
 // Slot „strana“: sadržaj desno od naslova i teksta (npr. fotografija) koji prati tekst pri skrolovanju.
 const imaStranu = Astro.slots.has('strana');
 
@@ -108,9 +108,14 @@ const shema = {
       <h1 set:html={mdRed(naslov)} />
       {
         pasusi.length > 0 && (
-          <div class:list={['uvod-stranice__uvod', { 'uvod-stranice__uvod--poravnato': poravnato }]}>
+          <div
+            class:list={[
+              'uvod-stranice__uvod',
+              { 'uvod-stranice__uvod--poravnato': poravnato, 'uvod-stranice__uvod--sirok': uvodSirok },
+            ]}
+          >
             {pasusi.map((pasus) => (
-              <p class="uvod">{pasus}</p>
+              <p class="uvod" set:html={mdRed(pasus)} />
             ))}
           </div>
         )
@@ -156,8 +161,9 @@ const shema = {
   }
   .uvod-stranice .uvod {
     max-width: 40rem;
-    /* Enter u panelu (jedan novi red) ostaje novi red i na sajtu. */
-    white-space: pre-line;
+  }
+  .uvod-stranice__uvod--sirok .uvod {
+    max-width: 52rem;
   }
   /* Obostrano poravnanje tek od tableta: na telefonu su redovi prekratki i ostaju velike praznine. */
   @media (min-width: 48em) {
@@ -173,7 +179,8 @@ const shema = {
   @media (min-width: 56em) {
     .uvod-stranice__unutra--strana {
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-      column-gap: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+      /* Fotografija sa strane stoji blizu teksta (razmak smanjen 13. dec 2026, bio je do 5.5rem) */
+      column-gap: clamp(2rem, 1rem + 2.5vw, 3.5rem);
       align-items: start;
     }
     .uvod-stranice__unutra--strana > .putanja {

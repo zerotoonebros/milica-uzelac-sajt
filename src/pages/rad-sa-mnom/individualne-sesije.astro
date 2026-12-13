@@ -25,12 +25,24 @@ const shema = {
     naslov={s.uvod.naslov}
     uvod={s.uvod.tekst}
     poravnato
+    bezLista
     putanja={[{ naziv: 'Rad sa mnom', link: '/rad-sa-mnom/' }, { naziv: 'Individualne sesije' }]}
   >
     <a href={sajt.zakazivanje.link} class="dugme" data-prati="booking_click" data-mesto="individualne-vrh">
       {sajt.zakazivanje.tekst_dugmeta}
       <Ikona naziv="strelica" />
     </a>
+    <div slot="strana" class="uvod-krug" data-otkrij>
+      <Fotografija
+        slika={s.uvod.slika}
+        alt={s.uvod.slika_alt}
+        oblik="krug"
+        odnos="1/1"
+        sizes="(min-width: 56em) min(40vw, 32rem), 80vw"
+        sablon={1}
+        prioritet
+      />
+    </div>
   </UvodStranice>
 
   <section class="sekcija sekcija--papir" aria-labelledby="za-koga-naslov">
@@ -42,7 +54,7 @@ const shema = {
         <span class="nadnaslov">{s.za_koga.nadnaslov}</span>
         <h2 id="za-koga-naslov" set:html={mdRed(s.za_koga.naslov)} />
         <ul class="kvacice">
-          {s.za_koga.stavke.map((stavka) => <li>{stavka}</li>)}
+          {s.za_koga.stavke.map((stavka) => <li set:html={mdRed(stavka)} />)}
         </ul>
       </div>
     </div>
@@ -63,7 +75,7 @@ const shema = {
               </span>
               <div>
                 <h3>{korak.naslov}</h3>
-                <p>{korak.tekst}</p>
+                <p set:html={mdRed(korak.tekst)} />
               </div>
             </li>
           ))
@@ -106,6 +118,21 @@ const shema = {
 </Osnovni>
 
 <style>
+  /* Okrugla fotografija uz uvodni tekst (dodata 13. dec 2026). Na širokim ekranima stoji desno i prati
+     tekst (to radi UvodStranice); širina je ograničena tako da ceo krug uvek stane ispod zaglavlja. */
+  .uvod-krug {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+  .uvod-krug :global(.foto) {
+    box-shadow: var(--senka-2);
+  }
+  @media (min-width: 56em) {
+    .uvod-krug {
+      width: min(100%, 100svh - var(--visina-zaglavlja) - 3rem);
+      margin-inline: auto 0;
+    }
+  }
   .tok {
     display: grid;
     gap: 0;

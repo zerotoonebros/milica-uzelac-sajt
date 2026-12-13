@@ -8,13 +8,16 @@ interface Props {
   slika?: string | null;
   alt?: string | null;
   /** Oblik okvira */
-  oblik?: 'luk' | 'kartica' | 'krug' | 'meko';
+  oblik?: 'luk' | 'kartica' | 'krug' | 'meko' | 'oval';
   /** Odnos stranica, npr. "4/5" */
   odnos?: string;
   /** Koliko prostora slika zauzima na ekranu (za izbor prave veličine) */
   sizes?: string;
   /** true za glavnu sliku na vrhu stranice (učitava se odmah) */
   prioritet?: boolean;
+  /** Kvalitet kompresije 1–100. Bez ovoga AVIF ide na 50, što je na krupnom portretu vidljivo meko
+      (kosa, oči); 80 daje jasnu sliku uz nešto veći fajl. Koristiti samo za glavne fotografije. */
+  kvalitet?: number;
   /** Izgled ilustracije-mesta: 1 portret, 2 kolaž, 3 pejzaž, 4 lišće */
   sablon?: 1 | 2 | 3 | 4;
   napomena?: boolean;
@@ -28,6 +31,7 @@ const {
   odnos = '4/5',
   sizes = '(min-width: 56em) 40vw, 92vw',
   prioritet = false,
+  kvalitet,
   sablon = 2,
   napomena = true,
   class: klasa,
@@ -66,6 +70,7 @@ const sizesTacno =
         fallbackFormat="jpg"
         widths={sirine}
         sizes={sizesTacno}
+        quality={kvalitet}
         priority={prioritet}
         loading={prioritet ? 'eager' : 'lazy'}
         decoding={prioritet ? 'sync' : 'async'}
@@ -137,6 +142,10 @@ const sizesTacno =
   .foto--krug {
     border-radius: 50%;
     aspect-ratio: 1;
+  }
+  /* Oval (elipsa): za položene fotografije, okvir prati odnos stranica iz `odnos` */
+  .foto--oval {
+    border-radius: 50%;
   }
   .foto--meko {
     border-radius: 42% 58% 52% 48% / 46% 44% 56% 54%;

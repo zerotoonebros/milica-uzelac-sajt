@@ -6,7 +6,7 @@ import Fotografija from '../../components/Fotografija.astro';
 import KarticaBlog from '../../components/KarticaBlog.astro';
 import Logo from '../../components/Logo.astro';
 import Ikona from '../../components/Ikona.astro';
-import { sajt, datum, vremeCitanja, apsolutni, mdClanak } from '../../lib/sajt';
+import { sajt, datum, vremeCitanja, apsolutni, mdClanak, mdRed } from '../../lib/sajt';
 import s from '../../content/stranice/blog.json';
 
 export async function getStaticPaths() {
@@ -83,7 +83,7 @@ const shema = {
 
       <aside class="autor" aria-label="O autorki">
         <Logo podnaslov={false} />
-        <p>{s.autor.tekst}</p>
+        <p set:html={mdRed(s.autor.tekst)} />
         <a href={sajt.zakazivanje.link} class="dugme dugme--malo" data-prati="booking_click" data-mesto="blog-tekst">
           {sajt.zakazivanje.tekst_dugmeta}
           <Ikona naziv="strelica" />
@@ -120,6 +120,13 @@ const shema = {
   }
   .clanak__telo {
     padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) var(--r-sekcija);
+  }
+  /* Tekst svakog blog članka je obostrano poravnat od tableta naviše — važi samo od sebe i za
+     svaki novi tekst (želja klijentkinje, 13. dec 2026). Naslovi u tekstu ostaju levo. */
+  @media (min-width: 48em) {
+    .clanak__telo :global(.tekst) {
+      text-align: justify;
+    }
   }
   .autor {
     display: grid;

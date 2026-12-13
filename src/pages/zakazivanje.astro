@@ -8,7 +8,7 @@ import UvodStranice from '../components/UvodStranice.astro';
 import Forma from '../components/Forma.astro';
 import Ikona from '../components/Ikona.astro';
 import ostale from '../content/stranice/ostale.json';
-import { sajt } from '../lib/sajt';
+import { sajt, mdRed } from '../lib/sajt';
 
 const s = ostale.zakazivanje;
 const kalendar = sajt.zakazivanje.kalendar_url?.trim();
@@ -22,7 +22,7 @@ const kalendar = sajt.zakazivanje.kalendar_url?.trim();
       <div class="zakazivanje__info" data-otkrij>
         <h2>{s.sta_ocekivati_naslov}</h2>
         <ul class="kvacice">
-          {s.sta_ocekivati.map((stavka) => <li>{stavka}</li>)}
+          {s.sta_ocekivati.map((stavka) => <li set:html={mdRed(stavka)} />)}
         </ul>
         <dl class="cinjenice zakazivanje__detalji">
           {
@@ -44,7 +44,7 @@ const kalendar = sajt.zakazivanje.kalendar_url?.trim();
           kalendar ? (
             <div class="kalendar" data-kalendar data-url={kalendar}>
               <h2>{s.kalendar_naslov}</h2>
-              <p>{s.kalendar_tekst}</p>
+              <p set:html={mdRed(s.kalendar_tekst)} />
               <div class="dugmad">
                 <button type="button" class="dugme" data-kalendar-otvori data-prati="booking_click" data-mesto="zakazivanje-kalendar">
                   Prikaži kalendar <Ikona naziv="kalendar" />
@@ -62,7 +62,7 @@ const kalendar = sajt.zakazivanje.kalendar_url?.trim();
           ) : (
             <div class="kalendar">
               <h2>{s.forma_naslov}</h2>
-              <p>{s.forma_tekst}</p>
+              <p set:html={mdRed(s.forma_tekst)} />
               <Forma
                 naziv="zakazivanje"
                 id="zakazivanje"

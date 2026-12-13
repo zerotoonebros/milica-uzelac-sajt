@@ -287,7 +287,7 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov, name: naslov, widget: string }
-              - { label: Tekst, name: tekst, widget: text, hint: 'Prazan red pravi novi pasus.' }
+              - { label: Tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
               - { label: Tekst linka, name: dugme_tekst, widget: string }
               - { label: Link, name: dugme_link, widget: string }
               - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Kvadratni format.' }
@@ -385,7 +385,7 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov, name: naslov, widget: string }
-              - { label: Tekst, name: tekst, widget: text, hint: 'Prazan red pravi novi pasus.' }
+              - { label: Tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
               - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Portret, uspravan format (4:5).' }
               - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string }
           - label: Moj pristup
@@ -457,7 +457,7 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov, name: naslov, widget: string }
-              - { label: Tekst, name: tekst, widget: text, hint: 'Prazan red pravi novi pasus.' }
+              - { label: Tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
               - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Kvadratni format.' }
               - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string }
 
@@ -473,7 +473,9 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov (H1), name: naslov, widget: string }
-              - { label: Uvodni tekst, name: tekst, widget: text }
+              - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
+              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Stoji desno od teksta u ovalnom okviru. Položena fotografija (odnos 3:2, npr. 1500 × 1000 px); uglovi se ne vide, pa važan deo treba da bude u sredini.' }
+              - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string, required: false }
           - label: Načini rada
             name: opcije
             widget: list
@@ -504,7 +506,9 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov (H1), name: naslov, widget: string }
-              - { label: Uvodni tekst, name: tekst, widget: text }
+              - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
+              - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Stoji desno od teksta u krugu i prati ga pri skrolovanju. Kvadratna fotografija (npr. 1200 × 1200 px), lice u sredini.' }
+              - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string, required: false }
           - label: Za koga je
             name: za_koga
             widget: object
@@ -566,7 +570,7 @@ collections:
             fields:
               - { label: Nadnaslov, name: nadnaslov, widget: string }
               - { label: Naslov (H1), name: naslov, widget: string }
-              - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Prazan red pravi novi pasus.' }
+              - { label: Uvodni tekst, name: tekst, widget: text, hint: 'Svaki Enter počinje novi pasus. Podebljana reč: **ovako**.' }
               - { label: Fotografija, name: slika, widget: image, required: false, hint: 'Stoji desno od teksta i prati ga pri skrolovanju. Uspravna (4:5) ili položena (3:2); prikazuje se cela, bez sečenja.' }
               - { label: Opis fotografije (alt tekst), name: slika_alt, widget: string, required: false }
           - label: Naredne radionice
@@ -772,6 +776,15 @@ collections:
                 widget: boolean
                 default: false
                 hint: 'Dok je isključeno, „Programi“ se ne vide u meniju, na početnoj ni na adresi /programi/. Sve što je uneto pod Programi ostaje sačuvano i pojavljuje se čim se ovo uključi.'
+          - label: Izgled teksta
+            name: izgled
+            widget: object
+            fields:
+              - label: Obostrano poravnanje teksta na celom sajtu
+                name: obostrano_poravnanje
+                widget: boolean
+                default: true
+                hint: 'Uključeno: pasusi na svim stranicama su poravnati i levo i desno (na računaru i tabletu; na telefonu ostaju poravnati levo). Isključeno: tekst je poravnat levo, osim utisaka, blog tekstova, priče na O meni i vizije, koji ostaju obostrano poravnati.'
           - label: Podnožje (dno svake stranice)
             name: futer
             widget: object

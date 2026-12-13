@@ -61,7 +61,7 @@ const shema = [
       <div class="hero__tekst">
         <span class="rukopis hero__rukopis">{s.hero.rukopis}</span>
         <h1 class="naslov-display" set:html={mdRed(s.hero.naslov)} />
-        <p class="uvod hero__uvod">{s.hero.tekst}</p>
+        <p class="uvod hero__uvod" set:html={mdRed(s.hero.tekst)} />
         <div class="dugmad">
           <a href={sajt.zakazivanje.link} class="dugme" data-prati="booking_click" data-mesto="hero">
             {sajt.zakazivanje.tekst_dugmeta}
@@ -96,10 +96,9 @@ const shema = [
           odnos="4/5"
           sablon={1}
           prioritet
-          sizes="(min-width: 56em) min(34rem, 42vw), 90vw"
+          kvalitet={80}
+          sizes="(min-width: 78em) min(38rem, 47vw), (min-width: 56em) 42vw, 90vw"
         />
-        <Oblik vrsta="list" boja="var(--c-plava)" class="hero__oblik hero__oblik--list" />
-        <Oblik vrsta="talas" boja="var(--c-teget)" class="hero__oblik hero__oblik--talas" />
       </div>
     </div>
   </section>
@@ -119,12 +118,12 @@ const shema = [
                 <span class="prepoznavanje__broj" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <p>{stavka}</p>
+                <p set:html={mdRed(stavka)} />
               </li>
             ))
           }
         </ul>
-        <p class="prepoznavanje__zakljucak" data-otkrij>{s.prepoznavanje.zakljucak}</p>
+        <p class="prepoznavanje__zakljucak" data-otkrij set:html={mdRed(s.prepoznavanje.zakljucak)} />
       </div>
     </div>
   </section>
@@ -151,7 +150,7 @@ const shema = [
       <div class="glava-sekcije" data-otkrij>
         <span class="nadnaslov">{s.usluge.nadnaslov}</span>
         <h2 id="usluge-naslov" set:html={mdRed(s.usluge.naslov)} />
-        <p class="uvod">{s.usluge.tekst}</p>
+        <p class="uvod" set:html={mdRed(s.usluge.tekst)} />
       </div>
       <div class:list={['mreza', usluge.length === 4 ? 'mreza--4' : usluge.length === 3 ? 'mreza--3' : 'mreza--2']}>
         {
@@ -165,7 +164,7 @@ const shema = [
                   {usluga.naslov}
                 </a>
               </h3>
-              <p class="usluga__tekst">{usluga.tekst}</p>
+              <p class="usluga__tekst" set:html={mdRed(usluga.tekst)} />
               <span class="usluga__strelica" aria-hidden="true">
                 <Ikona naziv="strelica" velicina={20} />
               </span>
@@ -191,7 +190,7 @@ const shema = [
                 {i + 1}
               </span>
               <h3>{korak.naslov}</h3>
-              <p>{korak.tekst}</p>
+              <p set:html={mdRed(korak.tekst)} />
             </li>
           ))
         }
@@ -299,19 +298,25 @@ const shema = [
     gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
     align-items: center;
   }
+  /* Razmak između teksta i portreta jednak je razmaku portreta od ivice ekrana (--r-ivica),
+     da portret stoji simetrično — želja klijentkinje, 13. dec 2026. */
   @media (min-width: 56em) {
     .hero__unutra {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      column-gap: var(--r-ivica);
     }
   }
-  /* Na širokom ekranu portret dobija skoro polovinu širine. Ispod 78em naslovu treba više mesta:
+  /* Na širokom ekranu portret dobija veću polovinu širine. Ispod 78em naslovu treba više mesta:
      red „koje su spremne za“ je širok oko 526px i u užoj koloni bi se prelomio u četiri reda. */
   @media (min-width: 78em) {
     .hero__unutra {
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
     }
   }
+  /* Tekst je uvek iznad svetloplavog oblika koji viri levo od portreta */
   .hero__tekst {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: 1.5rem;
     justify-items: start;
@@ -348,8 +353,8 @@ const shema = [
     border-radius: 50%;
     background: var(--c-kajsija-tamna);
   }
-  /* Portret na vrhu početne. Uvećan 27. nov 2026. na želju klijentkinje (bio je najviše 26rem):
-     na širokom ekranu je visok koliko i tekst pored njega (do 34rem širine, oko 30% više nego pre). */
+  /* Portret na vrhu početne. Uvećan 27. nov 2026. na želju klijentkinje (bio je najviše 26rem),
+     pa još jednom 13. dec 2026: od 56em ispunjava celu svoju kolonu (do oko 38rem širine). */
   .hero__slika {
     position: relative;
     width: min(100%, 30rem);
@@ -357,7 +362,7 @@ const shema = [
   }
   @media (min-width: 56em) {
     .hero__slika {
-      width: min(100%, 34rem);
+      width: 100%;
     }
   }
   .hero__slika :global(.foto) {
@@ -370,63 +375,32 @@ const shema = [
     top: -7%;
     right: -16%;
   }
+  /* Svetloplavi oblik: spušten u donji levi ugao portreta i više viri (13. dec 2026).
+     List i talasasta crta su uklonjeni istog dana, na želju klijentkinje. */
   .hero__slika :global(.hero__oblik--oblutak) {
     width: 62%;
     left: -24%;
-    bottom: 8%;
-  }
-  .hero__slika :global(.hero__oblik--list) {
-    z-index: 2;
-    width: 30%;
-    left: -11%;
     bottom: -6%;
-    transform: rotate(-24deg);
   }
-  .hero__slika :global(.hero__oblik--talas) {
-    z-index: 2;
-    width: 34%;
-    right: -12%;
-    bottom: 10%;
-    opacity: 0.8;
-  }
-  /* Uz veći portret oblici manje vire sa strane, da ne zalaze pod tekst i ne seku se o ivicu ekrana */
+  /* Uz veći portret oblici manje vire sa strane, da se ne seku o ivicu ekrana */
   @media (min-width: 56em) {
     .hero__slika :global(.hero__oblik--sunce) {
       width: 42%;
-      right: -9%;
+      right: -7%;
     }
     .hero__slika :global(.hero__oblik--oblutak) {
-      width: 56%;
-      left: -10%;
-    }
-    .hero__slika :global(.hero__oblik--list) {
-      width: 27%;
-      left: -8%;
-    }
-    .hero__slika :global(.hero__oblik--talas) {
-      width: 30%;
-      right: -7%;
+      width: 54%;
+      left: -18%;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero__slika :global(.hero__oblik--sunce) {
       animation: lebdi 9s ease-in-out infinite alternate;
     }
-    .hero__slika :global(.hero__oblik--list) {
-      animation: njisi 7s ease-in-out infinite alternate;
-    }
   }
   @keyframes lebdi {
     to {
       transform: translate(-6%, 8%);
-    }
-  }
-  @keyframes njisi {
-    from {
-      transform: rotate(-24deg);
-    }
-    to {
-      transform: rotate(-14deg);
     }
   }
 

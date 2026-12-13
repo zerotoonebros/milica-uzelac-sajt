@@ -102,7 +102,13 @@ Prijave ti stižu na e-mail. Posle radionice promeni status u **Završeno**.
 **Naglašena reč u naslovu:** reč između zvezdica postaje plavi kurziv.
 Primer: `Coaching za žene koje su spremne za *svoj sledeći korak*`
 
-**Novi pasus:** u poljima sa dužim tekstom ostavi jedan prazan red.
+**Podebljana reč u tekstu:** stavi je između **dve zvezdice sa svake strane**, bez razmaka uz reč.
+Primer: `Radimo tvojim tempom, ali **uvek korak napred**.`
+Radi u tekstovima na stranicama (uvodni tekstovi, pasusi, stavke lista, utisci). Na blogu i dalje koristiš dugme **B**. Ne radi u naslovima, na dugmadima i u meniju.
+
+**Novi pasus:** pritisni Enter. Svaki Enter u polju sa dužim tekstom počinje novi pasus na sajtu (prazan red između nije obavezan, ali ne smeta).
+
+**Poravnanje teksta:** pasusi su obostrano poravnati (i levo i desno) na računaru i tabletu; na telefonu ostaju poravnati levo, jer bi u kratkim redovima ostajale velike praznine. Ovo se uključuje i isključuje jednim prekidačem: **Podešavanja → Opšta podešavanja → Izgled teksta**. Utisci, blog tekstovi, priča na „O meni“ i „Vizija“ su poravnati obostrano uvek, i svaki novi utisak ili blog tekst to dobija sam.
 
 **Liste** (npr. „Za koga je“): *Add* dodaje stavku; stavke prevlačiš da promeniš redosled.
 
@@ -116,6 +122,9 @@ Primer: `Coaching za žene koje su spremne za *svoj sledeći korak*`
 | --- | --- |
 | Portret na početnoj i na „O meni“ | Uspravan, 4:5 (npr. 1600 × 2000 px) |
 | „O meni“ na početnoj, „Vizija“ | Kvadrat (npr. 1600 × 1600 px) |
+| Krug na vrhu „Individualne sesije“ | Kvadrat (npr. 1200 × 1200 px), lice u sredini |
+| Oval na vrhu „Rad sa mnom“ | Položen, 3:2 (npr. 1500 × 1000 px); uglovi se ne vide, važan deo u sredini |
+| Fotografija na vrhu „Grupne radionice“ | Uspravan 4:5 ili položen 3:2; prikazuje se cela |
 | Vizual radionice | Uspravan, 4:5, **1080 × 1350 px** (kao objava na Instagramu). Prikazuje se ceo, ništa se ne seče. Kvadrat 1080 × 1080 se takođe prikazuje ceo. |
 | Naslovna slika bloga i programa | Položen, 3:2 ili 16:9 (npr. 2000 × 1333 px) |
 | Slika za deljenje na mrežama | 1200 × 630 px |
@@ -131,6 +140,7 @@ Fotografija se sama iseca da stane u okvir, pa je važno da je lice blizu sredin
 - **Zakazivanje uvodnog razgovora**
   - *Tekst dugmeta* — menja se na svim dugmadima odjednom.
   - *Link kalendara* — kada otvoriš nalog na Cal.com ili Calendly, ovde upiši link svog termina. Tada posetiteljke same biraju termin. Dok je prazno, prikazuje se forma „Zatraži termin“.
+- **Izgled teksta → Obostrano poravnanje teksta na celom sajtu** — uključeno: pasusi su poravnati i levo i desno; isključeno: levo.
 - **Podnožje** — tekstovi iznad forme za poruku, newslettera i poziva na zakazivanje.
 - **SEO → Dozvoli Google-u da prikazuje sajt** — uključuje se **jednom**, kada je sajt spreman za javnost.
 - **Analitika i kolačići** — ovo popunjava programer.

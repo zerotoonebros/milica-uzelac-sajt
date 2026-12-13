@@ -39,7 +39,7 @@ const shema = {
           alt={s.prica.slika_alt}
           oblik="luk"
           odnos="4/5"
-          sizes="(min-width: 56em) min(42vw, 33rem), 92vw"
+          sizes="(min-width: 56em) min(44vw, 34rem), 92vw"
           sablon={1}
           prioritet
         />
@@ -67,7 +67,7 @@ const shema = {
               </span>
               <div>
                 <h3>{stavka.naslov}</h3>
-                <p>{stavka.tekst}</p>
+                <p set:html={mdRed(stavka.tekst)} />
               </div>
             </article>
           ))
@@ -85,7 +85,7 @@ const shema = {
             <h2 id="obrazovanje-naslov" set:html={mdRed(s.obrazovanje.naslov)} />
             <ul class="kvacice">
               {s.obrazovanje.stavke.map((stavka) => (
-                <li>{stavka}</li>
+                <li set:html={mdRed(stavka)} />
               ))}
             </ul>
           </div>
@@ -95,7 +95,7 @@ const shema = {
         <Fotografija slika={s.licno.slika} alt={s.licno.slika_alt} odnos="3/2" sablon={3} />
         <div class="licno__tekst">
           <h3 id="licno-naslov" set:html={mdRed(s.licno.naslov)} />
-          <p>{s.licno.tekst}</p>
+          <p set:html={mdRed(s.licno.tekst)} />
         </div>
       </div>
     </div>
@@ -125,8 +125,10 @@ const shema = {
     .prica__slika {
       position: sticky;
       top: calc(var(--visina-zaglavlja) + 1.5rem);
-      /* Treći uslov: fotografija (4:5) uvek cela staje u visinu ekrana ispod zaglavlja. */
-      width: min(100%, 32.5rem, (100svh - var(--visina-zaglavlja) - 3rem) * 0.8);
+      /* Fotografija ispunjava celu svoju kolonu (uvećana 13. dec 2026, želja klijentkinje). Ranije je
+         bila ograničena i visinom ekrana, pa je na niskom ekranu (laptop sa uvećanjem 150%) bila sitna.
+         Sada na takvom ekranu može biti viša od ekrana: dok prati tekst vidi se njen gornji deo. */
+      width: min(100%, 34rem);
       margin-inline: 0 auto;
     }
   }

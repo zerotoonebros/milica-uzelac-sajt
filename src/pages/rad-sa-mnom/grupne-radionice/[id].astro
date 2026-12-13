@@ -5,7 +5,7 @@ import UvodStranice from '../../../components/UvodStranice.astro';
 import Fotografija from '../../../components/Fotografija.astro';
 import Forma from '../../../components/Forma.astro';
 import Ikona from '../../../components/Ikona.astro';
-import { sajt, datumIVreme, nazivFormata, statusRadionice, apsolutni, mdClanak, nadjiSliku } from '../../../lib/sajt';
+import { sajt, datumIVreme, nazivFormata, statusRadionice, apsolutni, mdClanak, nadjiSliku, mdRed } from '../../../lib/sajt';
 
 export async function getStaticPaths() {
   const radionice = await getCollection('radionice');
@@ -89,7 +89,7 @@ const shema =
               <h2>Za koga je radionica</h2>
               <ul class="kvacice">
                 {r.za_koga.map((stavka) => (
-                  <li>{stavka}</li>
+                  <li set:html={mdRed(stavka)} />
                 ))}
               </ul>
             </div>
@@ -101,7 +101,7 @@ const shema =
               <h2>Šta dobijaš</h2>
               <ul class="kvacice">
                 {r.sta_dobijas.map((stavka) => (
-                  <li>{stavka}</li>
+                  <li set:html={mdRed(stavka)} />
                 ))}
               </ul>
             </div>

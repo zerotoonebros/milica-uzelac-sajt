@@ -36,7 +36,7 @@ const prosle = sve
         slika={s.uvod.slika}
         alt={s.uvod.slika_alt}
         odnos={odnosSlike.toFixed(4)}
-        sizes="(min-width: 56em) min(40vw, 34rem), 92vw"
+        sizes="(min-width: 56em) min(42vw, 34rem), 92vw"
         sablon={2}
         prioritet
       />
@@ -78,7 +78,7 @@ const prosle = sve
                 <Ikona naziv={p.ikona as any} velicina={26} />
               </span>
               <h3>{p.naslov}</h3>
-              <p>{p.tekst}</p>
+              <p set:html={mdRed(p.tekst)} />
             </article>
           ))
         }
@@ -109,8 +109,10 @@ const prosle = sve
 <style>
   /* Naslovi „Aktuelne radionice“ (#aktuelne) i „Održane radionice“ (#odrzane) su mete linkova
      iz menija; razmak iznad ostavlja malo vazduha ispod zaglavlja kada se stranica tu zaustavi. */
-  /* Fotografija uz uvodni tekst. Na širokim ekranima stoji desno i prati tekst (to radi UvodStranice);
-     širina je ograničena tako da cela fotografija uvek stane u visinu ekrana ispod zaglavlja. */
+  /* Fotografija uz uvodni tekst. Na širokim ekranima stoji desno i prati tekst (to radi UvodStranice)
+     i ispunjava celu svoju kolonu, sve do teksta (uvećana 13. dec 2026, želja klijentkinje; ranije je
+     bila ograničena visinom ekrana, pa je na niskom ekranu bila sitna). Uspravna fotografija na niskom
+     ekranu može biti viša od ekrana: dok prati tekst vidi se njen gornji deo. */
   .uvod-foto {
     width: min(100%, 32rem);
     margin-inline: auto;
@@ -120,8 +122,7 @@ const prosle = sve
   }
   @media (min-width: 56em) {
     .uvod-foto {
-      width: min(100%, (100svh - var(--visina-zaglavlja) - 3rem) * var(--odnos-slike, 0.8));
-      margin-inline: auto 0;
+      width: 100%;
     }
   }
   .podnaslov-liste {

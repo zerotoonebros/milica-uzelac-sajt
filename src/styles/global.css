@@ -421,11 +421,35 @@ h3 em {
 .tekst strong {
   font-weight: 600;
 }
+/* Podebljane reči (**ovako** u panelu) u svim ostalim tekstovima sajta */
+strong,
+b {
+  font-weight: 600;
+}
 .tekst hr {
   border: 0;
   height: 1px;
   background: var(--c-linija);
   margin-block: 2.5em;
+}
+
+/* Naslovi unutar teksta ostaju levo i kada je tekst oko njih obostrano poravnat */
+.tekst :where(h1, h2, h3, h4) {
+  text-align: start;
+}
+
+/* ---------- Obostrano poravnanje teksta na celom sajtu ----------
+   Uključuje se i isključuje u panelu: Podešavanja → Opšta podešavanja → Izgled teksta
+   (uvedeno 13. dec 2026, na probu, na želju klijentkinje). Važi od tableta naviše; na telefonu su
+   redovi prekratki i ostajale bi velike praznine između reči. Poravnavaju se pasusi i stavke lista;
+   naslovi, dugmad, meni i centriran tekst ostaju kakvi jesu. Utisci, blog tekstovi, priča na O meni
+   i vizija su poravnati nezavisno od ovog prekidača (posebna pravila uz te delove). */
+@media (min-width: 48em) {
+  html[data-poravnanje='obostrano']
+    main
+    :where(p, dd, .kvacice li, .tekst li):not(:where(.glava-sekcije--centar, .uvod-stranice--centar, .izjava) *) {
+    text-align: justify;
+  }
 }
 
 /* ---------- Dugmad ---------- */
