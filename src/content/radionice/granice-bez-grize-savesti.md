@@ -34,14 +34,20 @@ Pozivamo te da zastaneš, osvrneš se na godinu iza sebe i izabereš **jednu že
 
 Na radionici ćemo kroz coaching tehnike, razgovor i kreativni rad proći kroz sledeće segmente:
 
-✨ Osvrt na godinu iza tebe: šta si ostvarila, a šta naučila, na šta si ponosna, a šta želiš da promeniš?
+★ Osvrt na godinu iza tebe: šta si ostvarila, a šta naučila, na šta si ponosna, a šta želiš da promeniš?
 
-✨ Fokus na ono što želiš sada: koju jednu važnu želju želiš da ostvariš i zašto ti je ona važna?
+★ Fokus na ono što želiš sada: koju jednu važnu želju želiš da ostvariš i zašto ti je ona važna?
 
-✨ Izazovi i rešenja: šta bi moglo da te spreči na tom putu i kako možeš da odgovoriš na te izazove?
+★ Izazovi i rešenja: šta bi moglo da te spreči na tom putu i kako možeš da odgovoriš na te izazove?
 
-✨ Tvoja kreativna vizija: kreiraćeš Vision Board koji predstavlja tvoj cilj i ono čemu težiš.
+★ Tvoja kreativna vizija: kreiraćeš Vision Board koji predstavlja tvoj cilj i ono čemu težiš.
 
-✨ Plan realizacije: definisaćeš akcioni plan i odabrati prvi korak koji ćeš da napraviti.
+★ Plan realizacije: definisaćeš akcioni plan i odabrati prvi korak koji ćeš da napraviti.
 
 A najlepše od svega je to što svoj Vision Board nosiš kući, kao vizuelni podsetnik na ono što želiš da ostvariš!
+
+Radionicu vode:
+
+Smilja Đorović: business coach za razvoj lidera sa autoritetom
+
+Milica Uzelac - coach za lični napredak
