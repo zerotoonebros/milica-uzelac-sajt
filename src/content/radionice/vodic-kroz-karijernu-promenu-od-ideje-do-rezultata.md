@@ -29,7 +29,6 @@ seo_opis: adionica za žene koje žele promenu karijere ili kompanije. Od razja�
 
 Kroz 4K model karijerne promene obrađujemo sledeće segmente:
 
-
 → Kuda? – definišemo jasan karijerni cilj
 → Koji pravac? – biramo realan smer za tebe
 → Kako? – pretvaramo ideju u konkretne korake
@@ -37,14 +36,12 @@ Kroz 4K model karijerne promene obrađujemo sledeće segmente:
 
 Ne ostajemo na teoriji. Radiš na svojoj konkretnoj karijernoj situaciji, uz intenzivan coaching i praktične zadatke.
 
-
 A nakon radionice svaka polaznica dobija WORKBOOK gde može nastaviti akcioni plan promene svojim tempom i dinamikom koja joj prija.
 
-✨ Mala, zatvorena grupa žena
-✨ 2 sata intenzivnog coachinga
-✨ individualni pristup sa svakom učesnicom
-✨ siguran prostor za pitanja, dileme i konkretan feedback
-✨ iskustvo koje je fokusirano na tebe, a ne na generičke savete
-
+★ Mala, zatvorena grupa žena
+★ 2 sata intenzivnog coachinga
+★ individualni pristup sa svakom učesnicom
+★ siguran prostor za pitanja, dileme i konkretan feedback
+★ iskustvo koje je fokusirano na tebe, a ne na generičke savete
 
 Na kraju ne odlaziš sa još jednom beleškom u telefonu, već sa jasnim ciljem, pravcem, konkretnim koracima i planom za narednih 30 dana.
