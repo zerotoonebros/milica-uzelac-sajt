@@ -1,6 +1,6 @@
 ---
 naslov: 'Karijerna promena nakon 30-e: od unutrašnjeg preispitivanja do konkretnog plana'
-opis: 'Već dugo razmišljaš o promeni posla, novoj profesiji ili potpuno drugačijem profesionalnom pravcu. Osećaš da možeš više, želiš drugačije uslove rada, više smisla, autonomije i prostora za sebe. Ali te istovremeno zaustavljaju *strah*, nesigurnost, manjak samopouzdanja i pitanja: ,,Da li je kasno da počnem ispočetka?“ ili ,,Šta ako pogrešim?“'
+opis: 'Već dugo razmišljaš o promeni posla, novoj profesiji ili potpuno drugačijem profesionalnom pravcu. Osećaš da možeš više, želiš drugačije uslove rada, više smisla, autonomije i prostora za sebe. Ali te istovremeno zaustavljaju strah, nesigurnost, manjak samopouzdanja i pitanja: *Da li je kasno da počnem ispočetka?* ili *Šta ako pogrešim?*'
 datum: 2026-11-18T19:00
 trajanje: 2 sata
 format: online
@@ -36,10 +36,10 @@ U pitanju je mala i zatvorena grupa žena, a broj mesta je ograničen kako bismo
 
 Radićemo na tome da:
 
-✨ Prepoznaš šta te zaista više ne ispunjava u trenutnoj karijeri i šta želiš da promeniš
-✨ Osvestiš ograničavajuća uverenja i strahove koji te sprečavaju da napraviš prvi korak
-✨ Prepoznaš svoje veštine, iskustvo i potencijale koje možeš da preneseš u novu profesionalnu oblast
-✨ Istražiš moguće pravce karijerne promene i naučiš kako da testiraš da li su pravi za tebe
-✨ Kreiraš svoj lični plan karijerne promene za narednih 30 dana
+★ Prepoznaš šta te zaista više ne ispunjava u trenutnoj karijeri i šta želiš da promeniš
+★ Osvestiš ograničavajuća uverenja i strahove koji te sprečavaju da napraviš prvi korak
+★ Prepoznaš svoje veštine, iskustvo i potencijale koje možeš da preneseš u novu profesionalnu oblast
+★ Istražiš moguće pravce karijerne promene i naučiš kako da testiraš da li su pravi za tebe
+★ Kreiraš svoj lični plan karijerne promene za narednih 30 dana
 
 Nakon radionice svaka učesnica dobija svoj WORKBOOK u kojem nastavlja da vodi svoj karijerni plan aktivnosti u skladu sa tempom koji joj individualno odgovara.
