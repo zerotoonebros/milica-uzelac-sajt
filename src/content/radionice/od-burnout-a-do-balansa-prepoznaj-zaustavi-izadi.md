@@ -29,7 +29,7 @@ seo_opis: Radionica je namenjena ženama koje su dugo u režimu moram sve i mogu
 Pozivam te da se priključiš ukoliko osećaš da ti je potrebno da izadješ iz začaranog kruga iscrpljenosti i napraviš prostor za balans koji ti pripada.
 
 Šta možeš da očekuješ?
-✨ Da naučiš da prepoznaš rane znakove burnout-a
-✨ Da razumeš zašto ni odmor više ne pomaže
-✨ Da naučiš kako da postaviš zdrave granice
-✨ Da dobiješ alate za mentalni reset, bez griže savesti
+★ Da naučiš da prepoznaš rane znakove burnout-a
+★ Da razumeš zašto ni odmor više ne pomaže
+★ Da naučiš kako da postaviš zdrave granice
+★ Da dobiješ alate za mentalni reset, bez griže savesti
