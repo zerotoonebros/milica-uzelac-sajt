@@ -39,9 +39,9 @@ seo_opis: Radionica je namenjena ženama koje spolja deluju uspešno, organizova
 Na radionici ćemo otvoriti prostor da zastaneš, oslušneš sebe i prepoznaš šta se zaista dešava iza tog unutrašnjeg pritiska.
 
 Govorićemo o:
-✨ skrivenim očekivanjima koja nosiš
-✨ granicama koje je teško postaviti
-✨ potrebi da budeš jaka čak i kada ti je potrebna podrška
-✨ i kako da ponovo pronađeš unutrašnji mir i balans
+★ skrivenim očekivanjima koja nosiš
+★ granicama koje je teško postaviti
+★ potrebi da budeš jaka čak i kada ti je potrebna podrška
+★ kako da ponovo pronađeš unutrašnji mir i balans
 
 Ako osećaš da si često ona koja sve može, ali retko ima prostor da kaže kako joj je stvarno, ova radionica je za tebe.
