@@ -33,10 +33,10 @@ Radionica je namenjena ženama koje žele profesionalnu promenu, ali ne znaju od
 
 Segmenti koje ćemo definisati na radionici:
 
-✨ jasna postavka karijernog cilja
+★ jasna postavka karijernog cilja
 
-✨ prepoznavanje unutrašnjih i spoljašnjih prepreka i blokada
+★ prepoznavanje unutrašnjih i spoljašnjih prepreka i blokada
 
-✨ prelazak iz stanja zamrznutosti u akciju
+★ prelazak iz stanja zamrznutosti u akciju
 
-✨ konkretni koraci za pokretanje karijerne promene
+★ konkretni koraci za pokretanje karijerne promene
