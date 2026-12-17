@@ -25,7 +25,7 @@ Left for the domain:
 3. Tell the client the new address and that the panel is at `https://milicauzelac.rs/admin/`.
 4. Guides for the client still print the `netlify.app` address (`docs/SPISAK-ZA-KLIJENTKINJU.md`). The links work through the redirect; replace them when the guides are next touched.
 
-Still open before Google indexing is switched on: privacy policy placeholders (and the two lines naming a newsletter and a booking service) plus the lawyer review; the 22 Dec workshop's old address `/granice-bez-grize-savesti/`; consent for testimonials; the written hosting agreement; your e-mail off the form notifications on launch day.
+**The site is launched: Google indexing was switched on in the evening of 17 Dec.** Next: Search Console (verify the domain, submit `sitemap-index.xml`), Google Analytics and Tag Manager, a test of the newsletter, workshop and booking forms on the new address, PageSpeed. Open from before the switch: privacy policy placeholders (and the two lines naming a newsletter and a booking service) plus the lawyer review; the 22 Dec workshop's old address `/granice-bez-grize-savesti/`; consent for testimonials; the written hosting agreement; your e-mail off the form notifications on launch day.
 
 ## Where we left off (13 Dec)
 
@@ -232,8 +232,8 @@ grep -rniE "upiši|upisati|tvojdomen|primer: true" src/content
 ```
 
 - [ ] Every form tested on the live domain with a real e-mail address.
-- [ ] **Switch on Google indexing** — panel → Podešavanja → Opšta podešavanja → SEO → "Dozvoli Google-u da prikazuje sajt" → Save and Publish.
-- [ ] Check `https://DOMAIN/robots.txt` now says `Allow: /`.
+- [x] **Switch on Google indexing** — done 17 Dec by you in the panel (Podešavanja → Opšta podešavanja → SEO (Google) → "Dozvoli Google-u da prikazuje sajt"). Checked live: pages say `index, follow`; `/stil/`, `/hvala/` and `/admin/` stay hidden.
+- [x] `https://milicauzelac.rs/robots.txt` says `Allow: /` and names the sitemap (17 Dec). The sitemap lists 28 pages, all on `milicauzelac.rs`, all open.
 - [ ] Submit `sitemap-index.xml` in Search Console and request indexing of the home page.
 - [ ] Run **PageSpeed Insights** on the home page and a blog post with the real photos in; save the result for the client.
 
