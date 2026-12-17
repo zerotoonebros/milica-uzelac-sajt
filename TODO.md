@@ -154,16 +154,16 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 
 - [ ] **Photos** — every photo slot shows a placeholder illustration. Portrait (4:5) for the home page and "O meni"; square for two sections; landscape for blog, workshops, programs.
 - [ ] **Alt text** for every photo (one sentence describing it).
-- [ ] **Contact details** — e-mail (now `kontakt@tvojdomen.rs`), phone, location.
-- [ ] **Social media links** — Instagram, LinkedIn, TikTok (now generic links to the networks' home pages).
+- [x] **Contact details** — her e-mail and location are in (checked 17 Dec). Phone is empty; fine if she does not want one shown.
+- [x] **Social media links** — Instagram, LinkedIn and TikTok are hers (checked 17 Dec).
 - [ ] **Biography** — "O meni" and "Moja priča".
-- [ ] **Education and certificates** — three "Ovde upiši…" placeholders.
+- [ ] **Education and certificates** — three "Ovde upiši…" placeholders. The section is switched off in the panel, so they are not visible (checked 17 Dec); fill them in before switching it on.
 - [ ] **Mission, values, vision** — "Moja misija" page.
-- [ ] **Individual sessions** — length, format, rhythm, price (four "Upiši…" placeholders), and the FAQ answers, especially cancellation terms.
-- [ ] **Intro call** — length and whether it is free.
+- [x] **Individual sessions** — no "Upiši…" placeholders left (checked 17 Dec); "Cena" was removed at her wish.
+- [x] **Intro call** — no placeholders left on the booking page (checked 17 Dec).
 - [x] **Workshops** — done by the client (seen 9 Dec): seven real entries, none marked as example.
-- [ ] **Programs** — replace or delete the three invented examples.
-- [ ] **Testimonials** — replace the four invented ones with real ones (with each person's consent) or delete them. **They must not go live as they are.**
+- [ ] **Programs** — the three invented examples are still in the repository, but Programi is switched off, so nothing is published (checked 17 Dec). Replace or delete them before switching it on.
+- [ ] **Testimonials** — the four are real now, with full names (checked 17 Dec). Still to confirm: each person's consent.
 - [x] **Blog** — done by the client (seen 9 Dec): nine posts.
 - [ ] **All other texts** — home page, "Rad sa mnom", "Programi", contact, booking, footer.
 - [ ] **SEO titles and descriptions** — review the ones I wrote for each page.
@@ -171,8 +171,8 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 ## 4. Services to connect — accounts in the client's name
 
 - [x] **Domain** — registered 17 Dec in the client's name at Loopia: `milicauzelac.rs` and `milicauzelac.com`. Guide 2, Step 6.
-- [ ] **Connect the domain to Netlify** and confirm HTTPS works; choose the primary address (with or without `www`).
-- [ ] **Update `site_url` and `display_url`** in `public/admin/config.yml`, and the Homepage URL of the GitHub OAuth app, to the real domain.
+- [x] **Connect the domain to Netlify** — done 17 Dec. Primary address `https://milicauzelac.rs` (no `www`), HTTPS works, every other address redirects to it.
+- [x] **Update `site_url` and `display_url`** in `public/admin/config.yml`, and the Homepage URL of the GitHub OAuth app — done 17 Dec.
 - [ ] **Brevo** (confirmation e-mails + newsletter) — account, verified sender, authenticated domain, newsletter list, double opt-in template, API key, then five environment variables in Netlify. Guide: [docs/04-forms-newsletter-booking.md](docs/04-forms-newsletter-booking.md), Step 4.
 - [ ] **Test the confirmation e-mails and newsletter sign-up** with real keys. The code has only been tested with the network faked.
 - [ ] **Booking calendar** (Cal.com or Calendly) — account, connected calendar and video tool, "Uvodni razgovor" event; paste its link in the panel under Podešavanja. Guide 4, Step 5.
@@ -198,7 +198,7 @@ Guide 2, section "Two ways to go live". Everything done so far is valid for both
 
 ### Path A — keep hosting in your team
 
-- [ ] Connect the client's domain to the existing project (section 4 above) and update the addresses in `public/admin/config.yml` and the OAuth app.
+- [x] Connect the client's domain to the existing project (section 4 above) and update the addresses in `public/admin/config.yml` and the OAuth app — done 17 Dec.
 - [ ] On launch day remove **your** e-mail from Forms → Submission notifications, leaving only the client's.
 - [ ] **Written hosting agreement** — monthly price, domain renewal, who edits content, yearly software update, and that she can move to her own accounts at any time (Path B).
 - [ ] Ask the lawyer whether the privacy policy must name you as the hosting account holder.
