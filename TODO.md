@@ -234,8 +234,8 @@ grep -rniE "upiši|upisati|tvojdomen|primer: true" src/content
 - [ ] Every form tested on the live domain with a real e-mail address.
 - [x] **Switch on Google indexing** — done 17 Dec by you in the panel (Podešavanja → Opšta podešavanja → SEO (Google) → "Dozvoli Google-u da prikazuje sajt"). Checked live: pages say `index, follow`; `/stil/`, `/hvala/` and `/admin/` stay hidden.
 - [x] `https://milicauzelac.rs/robots.txt` says `Allow: /` and names the sitemap (17 Dec). The sitemap lists 28 pages, all on `milicauzelac.rs`, all open.
-- [ ] Submit `sitemap-index.xml` in Search Console (not confirmed yet). Indexing of the home page was requested on 17 Dec.
-- [ ] Run **PageSpeed Insights** on the home page and a blog post with the real photos in; save the result for the client.
+- [x] `sitemap-index.xml` submitted in Search Console on 17 Dec, status Success ("Discovered pages 0" is normal on the first day). Indexing of the home page requested the same evening.
+- [x] **PageSpeed Insights** run on 17 Dec with the real photos in. Home page, phone: Performance 100, Accessibility 100, Best Practices 100, SEO 100 (LCP 1.1 s, CLS 0, TBT 0 ms); desktop: 100 in all four (LCP 0.4 s). Blog post "Burnout…", phone: 100 in all four (LCP 1.4 s). Reports: https://pagespeed.web.dev/analysis/https-milicauzelac-rs/bz0bkutbgvs9d8ae74m8ut?form_factor=mobile and https://pagespeed.web.dev/analysis/https-milicauzelac-rs-blog-burnout-znaci-koje-ne-treba-ignorisati/wusxqzno0e78jftjfgey1h?form_factor=mobile
 
 ## 8. Not verified yet — worth knowing
 
@@ -243,7 +243,7 @@ grep -rniE "upiši|upisati|tvojdomen|primer: true" src/content
 - ~~Uploading a photo through the panel~~ — confirmed: 23 photos uploaded by the client.
 - Confirmation e-mails and newsletter sign-up against the real Brevo service.
 - The "booking completed" analytics event.
-- Speed with the client's real photos (current scores were measured without photos).
+- ~~Speed with the client's real photos~~ — measured 17 Dec, 100 in all four categories (section 7).
 
 ## 9. Ideas for later
 
