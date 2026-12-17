@@ -34,7 +34,7 @@
     "podrazumevani_naslov": "Milica Uzelac — Coach za lični napredak",
     "podrazumevani_opis": "Coaching za žene: samopouzdanje, postavljanje granica, karijerna promena i balans između posla i privatnog života. Individualne sesije, grupne radionice i online programi.",
     "slika_za_deljenje": "/src/assets/uploads/milica-74.webp",
-    "dozvoli_indeksiranje": false
+    "dozvoli_indeksiranje": true
   },
   "analitika": {
     "gtm_id": "",
