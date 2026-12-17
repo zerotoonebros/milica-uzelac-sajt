@@ -20,7 +20,7 @@ State on 17 Dec, evening — **the domain is connected and live:**
 
 Left for the domain:
 
-1. GitHub OAuth app "Milica Uzelac CMS": Homepage URL → `https://milicauzelac.rs`. Only a label, sign-in does not depend on it.
+1. ~~GitHub OAuth app "Milica Uzelac CMS": Homepage URL → `https://milicauzelac.rs`.~~ Done 17 Dec; the panel opens and signs in on the new address afterwards.
 2. One test message from the contact form on the new address.
 3. Tell the client the new address and that the panel is at `https://milicauzelac.rs/admin/`.
 4. Guides for the client still print the `netlify.app` address (`docs/SPISAK-ZA-KLIJENTKINJU.md`). The links work through the redirect; replace them when the guides are next touched.
