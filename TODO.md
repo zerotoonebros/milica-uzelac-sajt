@@ -180,7 +180,7 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 - [ ] **Mark key events** in GA4 and add the custom dimensions; set data retention to 14 months.
 - [ ] **Test the "booking completed" event** once the calendar is connected (guide 3, Step 5). It could not be tested without a real calendar.
 - [ ] **Confirm nothing from Google loads before consent** — private window, choose "Samo neophodni", check the browser's Network tab.
-- [ ] **Google Search Console** — verify the domain, add yourself as a user. Submit the sitemap only after launch.
+- [x] **Google Search Console** — done 17 Dec under your Google account as a **Domain** property: TXT record `google-site-verification=…` on `milicauzelac.rs` in Netlify DNS (keep it, Google rechecks it). Indexing of the home page requested the same evening. Still to do there: add the client as Owner (Settings → Users and permissions).
 - [ ] **UTM links** — give the client the ready-made links for Instagram, LinkedIn and the newsletter (table in guide 3).
 - [ ] **Meta Pixel** — only when paid advertising starts (guide 3).
 
@@ -234,7 +234,7 @@ grep -rniE "upiši|upisati|tvojdomen|primer: true" src/content
 - [ ] Every form tested on the live domain with a real e-mail address.
 - [x] **Switch on Google indexing** — done 17 Dec by you in the panel (Podešavanja → Opšta podešavanja → SEO (Google) → "Dozvoli Google-u da prikazuje sajt"). Checked live: pages say `index, follow`; `/stil/`, `/hvala/` and `/admin/` stay hidden.
 - [x] `https://milicauzelac.rs/robots.txt` says `Allow: /` and names the sitemap (17 Dec). The sitemap lists 28 pages, all on `milicauzelac.rs`, all open.
-- [ ] Submit `sitemap-index.xml` in Search Console and request indexing of the home page.
+- [ ] Submit `sitemap-index.xml` in Search Console (not confirmed yet). Indexing of the home page was requested on 17 Dec.
 - [ ] Run **PageSpeed Insights** on the home page and a blog post with the real photos in; save the result for the client.
 
 ## 8. Not verified yet — worth knowing
