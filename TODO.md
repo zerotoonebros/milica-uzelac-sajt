@@ -10,20 +10,20 @@ Decided:
 - **Brevo and Cal.com are postponed** at the client's wish. Forms keep arriving through Netlify's e-mail notifications; the booking page keeps its request form; newsletter sign-ups only collect in Netlify under Forms.
 - **Domains:** `milicauzelac.rs` (primary) and `milicauzelac.com` (alias that redirects to the `.rs`). Both are registered in the client's name at Loopia, and both use Netlify DNS: she replaced Loopia's nameservers with Netlify's (`dns1–4.p05.nsone.net` for `.rs`, `dns1–4.p08.nsone.net` for `.com`).
 
-State at the end of the call:
+State on 17 Dec, evening — **the domain is connected and live:**
 
-- `.com`: nameservers switched at the registry, Netlify shows it as verified.
-- `.rs`: saved at Loopia, but the `.rs` registry still listed Loopia's nameservers; Netlify showed "Netlify DNS propagating…". No HTTPS certificate yet.
-- **Prepared locally, not committed:** `site_url` and `display_url` in `public/admin/config.yml` now say `https://milicauzelac.rs`, and the announcement bar link in `src/content/podesavanja/obavestenje.json` points to the new domain. Push only after `https://milicauzelac.rs` opens the site, otherwise the announcement link is broken for visitors. Also in this push (added 17 Dec, evening): redirect rules in `netlify.toml` that send `milicauzelac.com` and `milica-uzelac.netlify.app` to the same page on `milicauzelac.rs`. Netlify does not redirect an alias or the `netlify.app` address by itself, and the `netlify.app` address cannot be switched off. The same deploy corrects the canonical address, which still says `netlify.app` because the last build ran before `.rs` became primary.
+- `https://milicauzelac.rs` opens the site with a valid certificate. All four domains show Netlify DNS in Domain management.
+- Pushed in one deploy (commit 0db33ac): `site_url` and `display_url` in `public/admin/config.yml`, the announcement bar link, and redirect rules in `netlify.toml`.
+- **One address only.** `milicauzelac.com`, `www.milicauzelac.com`, `www.milicauzelac.rs` and `milica-uzelac.netlify.app` all redirect (301) to the same page on `milicauzelac.rs`, query string kept. Checked live after the deploy. Netlify does not redirect an alias or the `netlify.app` address by itself, and the `netlify.app` address cannot be switched off, hence the rules. Preview addresses (`deploy-preview-…--milica-uzelac.netlify.app`) are not redirected.
+- Canonical link, share URL and sitemap now say `milicauzelac.rs` (they read Netlify's primary domain at build time).
+- Panel sign-in works on `https://milicauzelac.rs/admin/` (you tested it). The old `netlify.app/admin/` address redirects there, so the client's bookmark still works; she signs in once more because the browser remembers the login per address.
 
-Left for the domain, in order:
+Left for the domain:
 
-1. Wait until `https://milicauzelac.rs` opens the site. If it does not by the next day, the client checks in Loopia that the four `p05` nameservers are still saved for the `.rs`, then asks Loopia support.
-2. Netlify → Domain management: HTTPS shows a certificate (otherwise **Verify DNS configuration**); `milicauzelac.com` lands on `milicauzelac.rs`.
-3. Commit and push the prepared change (one deploy).
-4. GitHub OAuth app "Milica Uzelac CMS": Homepage URL → `https://milicauzelac.rs`.
-5. One test message from the contact form on the new address.
-6. The client signs in at `https://milicauzelac.rs/admin/` and uses that address from now on.
+1. GitHub OAuth app "Milica Uzelac CMS": Homepage URL → `https://milicauzelac.rs`. Only a label, sign-in does not depend on it.
+2. One test message from the contact form on the new address.
+3. Tell the client the new address and that the panel is at `https://milicauzelac.rs/admin/`.
+4. Guides for the client still print the `netlify.app` address (`docs/SPISAK-ZA-KLIJENTKINJU.md`). The links work through the redirect; replace them when the guides are next touched.
 
 Still open before Google indexing is switched on: privacy policy placeholders (and the two lines naming a newsletter and a booking service) plus the lawyer review; the 22 Dec workshop's old address `/granice-bez-grize-savesti/`; consent for testimonials; the written hosting agreement; your e-mail off the form notifications on launch day.
 
