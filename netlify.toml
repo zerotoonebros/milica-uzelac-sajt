@@ -68,6 +68,14 @@
   status = 301
   force = true
 
+# Radionica od 22. decembra 2026. je prvo imala adresu po nazivu primera iz koga je nastala.
+# Stari linkovi (podeljeni na mrežama, u porukama) i dalje rade.
+[[redirects]]
+  from = "/rad-sa-mnom/grupne-radionice/granice-bez-grize-savesti/"
+  to = "/rad-sa-mnom/grupne-radionice/od-zelje-do-realizacije-ispuni-svoj-najveci-cilj/"
+  status = 301
+  force = true
+
 # Primer: stara adresa → nova adresa (301 čuva poziciju na Google-u)
 # [[redirects]]
 #   from = "/stara-adresa/"

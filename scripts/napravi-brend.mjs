@@ -94,12 +94,35 @@ function logoVertikalni(tamna) {
   };
 }
 
+// Monogram klijentkinje (slova MU): isti crtež kao u zaglavlju sajta (src/assets/brend/logo-mu.svg).
+// Od 17. dec 2026. ga koriste ikonica u kartici pregledača, ikonice za telefone i slika za deljenje.
+// Znak iznad (krug i list) ostaje samo u starim predlozima logoa u public/brend/.
+const muSvg = readFileSync(path.join(koren, 'src/assets/brend/logo-mu.svg'), 'utf8');
+const [muX, muY, muW, muH] = muSvg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+const MU = { d: muSvg.match(/ d="([^"]+)"/)[1], boja: '#42567b' };
+
+/**
+ * Monogram u sredini polja sirina × visina.
+ * sirinaSlova: širina slova u istim jedinicama; linija: podebljanje u jedinicama crteža
+ * (slova imaju vrlo tanke linije, pa na malim ikonicama bez podebljanja nestaju).
+ */
+function monogram(sirina, visina, sirinaSlova, linija, boja = MU.boja) {
+  const k = sirinaSlova / muW;
+  const tx = (sirina - muW * k) / 2 - muX * k;
+  const ty = (visina - muH * k) / 2 - muY * k;
+  return `<path transform="translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${k.toFixed(5)})" fill="${boja}" stroke="${boja}" stroke-width="${linija}" stroke-linejoin="round" fill-rule="evenodd" d="${MU.d}"/>`;
+}
+
+// Ikonica u kartici pregledača: slova na bež podlozi sa zaobljenim uglovima.
+// Podloga je potrebna da se slova vide i na tamnoj traci pregledača.
+const ikonicaSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="${NAZIV}"><rect width="48" height="48" rx="10" fill="${BOJE.bez}"/>${monogram(48, 48, 40, 60)}</svg>`;
+
 const znakSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="${NAZIV}">${znak(false)}</svg>`;
 
-// Ikonica za telefone: znak na bež podlozi
+// Ikonica za telefone: monogram na bež podlozi (telefon sam zaobljava uglove)
 const ikonaSvg = (v) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${v} ${v}" width="${v}" height="${v}">
   <rect width="${v}" height="${v}" fill="${BOJE.bez}"/>
-  <g transform="translate(${v * 0.16} ${v * 0.16}) scale(${(v * 0.68) / 48})">${znak(false)}</g>
+  ${monogram(v, v, v * 0.64, 30)}
 </svg>`;
 
 // Slika za deljenje na mrežama (1200×630)
@@ -113,7 +136,7 @@ function ogSlika() {
   <path d="M820 700V420c0-96 66-166 156-166s156 70 156 166v280Z" fill="${BOJE.plava}"/>
   <path d="M976 240c-52 0-92-42-88-96s42-94 94-92 90 48 84 100-40 88-90 88Z" fill="${BOJE.kajsijaTamna}"/>
   <path d="M780 250c40 30 50 76 0 152-50-76-40-122 0-152Z" fill="${BOJE.plava}" transform="rotate(-24 780 326)"/>
-  <g transform="translate(88 150) scale(${118 / 48})">${znak(false)}</g>
+  <g transform="translate(88 138)">${monogram(190, 148, 190, 16)}</g>
   <g fill="${BOJE.teget}" transform="translate(88 400)">${ime.svg}</g>
   <g fill="${BOJE.plava}" transform="translate(92 462)">${pod.svg}</g>
 </svg>`;
@@ -156,8 +179,8 @@ for (const [ime, l] of Object.entries(logotipi)) {
 writeFileSync(path.join(brend, 'znak.svg'), znakSvg);
 await png(znakSvg, 1024).toFile(path.join(brend, 'znak.png'));
 
-writeFileSync(path.join(javno, 'favicon.svg'), znakSvg);
-writeFileSync(path.join(javno, 'favicon.ico'), ico(await png(znakSvg, 32).toBuffer()));
+writeFileSync(path.join(javno, 'favicon.svg'), ikonicaSvg);
+writeFileSync(path.join(javno, 'favicon.ico'), ico(await png(ikonicaSvg, 32).toBuffer()));
 await png(ikonaSvg(180), 180).toFile(path.join(javno, 'apple-touch-icon.png'));
 await png(ikonaSvg(192), 192).toFile(path.join(javno, 'ikona-192.png'));
 await png(ikonaSvg(512), 512).toFile(path.join(javno, 'ikona-512.png'));
