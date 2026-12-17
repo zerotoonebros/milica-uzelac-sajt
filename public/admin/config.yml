@@ -22,9 +22,9 @@ backend:
     uploadMedia: 'Fotografija: dodato {{path}}'
     deleteMedia: 'Fotografija: obrisano {{path}}'
 
-# ↓ ZAMENI adresom sajta kada bude poznata
-site_url: https://milica-uzelac.netlify.app
-display_url: https://milica-uzelac.netlify.app
+# Adresa sajta (glavni domen)
+site_url: https://milicauzelac.rs
+display_url: https://milicauzelac.rs
 
 # Fotografije se čuvaju u src/assets/uploads — sajt ih pri objavi sam smanjuje i optimizuje.
 media_folder: /src/assets/uploads

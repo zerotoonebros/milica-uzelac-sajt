@@ -40,6 +40,34 @@
     Cache-Control = "no-cache"
 
 # ---------- Preusmerenja ----------
+# Sajt ima jednu adresu: https://milicauzelac.rs. Netlify sam preusmerava samo www → bez www
+# za glavni domen; ostale adrese (.com i netlify.app) bi bez ovih pravila otvarale isti sajt
+# pod svojim imenom. Ista stranica i parametri iz adrese se čuvaju (:splat).
+# Probne adrese (deploy-preview-…--milica-uzelac.netlify.app) nisu obuhvaćene i rade kao i do sada.
+[[redirects]]
+  from = "https://milicauzelac.com/*"
+  to = "https://milicauzelac.rs/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://milicauzelac.com/*"
+  to = "https://milicauzelac.rs/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://milica-uzelac.netlify.app/*"
+  to = "https://milicauzelac.rs/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://milica-uzelac.netlify.app/*"
+  to = "https://milicauzelac.rs/:splat"
+  status = 301
+  force = true
+
 # Primer: stara adresa → nova adresa (301 čuva poziciju na Google-u)
 # [[redirects]]
 #   from = "/stara-adresa/"

@@ -1,6 +1,31 @@
 # What is left to do
 
-Status as of **13 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+Status as of **17 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+
+## Where we left off (17 Dec) — domain call with the client
+
+Decided:
+
+- **Hosting: Path A.** The site stays in your Netlify Pro team and you look after all future changes. No handover is planned.
+- **Brevo and Cal.com are postponed** at the client's wish. Forms keep arriving through Netlify's e-mail notifications; the booking page keeps its request form; newsletter sign-ups only collect in Netlify under Forms.
+- **Domains:** `milicauzelac.rs` (primary) and `milicauzelac.com` (alias that redirects to the `.rs`). Both are registered in the client's name at Loopia, and both use Netlify DNS: she replaced Loopia's nameservers with Netlify's (`dns1–4.p05.nsone.net` for `.rs`, `dns1–4.p08.nsone.net` for `.com`).
+
+State at the end of the call:
+
+- `.com`: nameservers switched at the registry, Netlify shows it as verified.
+- `.rs`: saved at Loopia, but the `.rs` registry still listed Loopia's nameservers; Netlify showed "Netlify DNS propagating…". No HTTPS certificate yet.
+- **Prepared locally, not committed:** `site_url` and `display_url` in `public/admin/config.yml` now say `https://milicauzelac.rs`, and the announcement bar link in `src/content/podesavanja/obavestenje.json` points to the new domain. Push only after `https://milicauzelac.rs` opens the site, otherwise the announcement link is broken for visitors. Also in this push (added 17 Dec, evening): redirect rules in `netlify.toml` that send `milicauzelac.com` and `milica-uzelac.netlify.app` to the same page on `milicauzelac.rs`. Netlify does not redirect an alias or the `netlify.app` address by itself, and the `netlify.app` address cannot be switched off. The same deploy corrects the canonical address, which still says `netlify.app` because the last build ran before `.rs` became primary.
+
+Left for the domain, in order:
+
+1. Wait until `https://milicauzelac.rs` opens the site. If it does not by the next day, the client checks in Loopia that the four `p05` nameservers are still saved for the `.rs`, then asks Loopia support.
+2. Netlify → Domain management: HTTPS shows a certificate (otherwise **Verify DNS configuration**); `milicauzelac.com` lands on `milicauzelac.rs`.
+3. Commit and push the prepared change (one deploy).
+4. GitHub OAuth app "Milica Uzelac CMS": Homepage URL → `https://milicauzelac.rs`.
+5. One test message from the contact form on the new address.
+6. The client signs in at `https://milicauzelac.rs/admin/` and uses that address from now on.
+
+Still open before Google indexing is switched on: privacy policy placeholders (and the two lines naming a newsletter and a booking service) plus the lawyer review; the 22 Dec workshop's old address `/granice-bez-grize-savesti/`; consent for testimonials; the written hosting agreement; your e-mail off the form notifications on launch day.
 
 ## Where we left off (13 Dec)
 
@@ -145,7 +170,7 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 
 ## 4. Services to connect — accounts in the client's name
 
-- [ ] **Domain** — register it in the client's name (`.rs` through an accredited registrar). Guide 2, Step 6.
+- [x] **Domain** — registered 17 Dec in the client's name at Loopia: `milicauzelac.rs` and `milicauzelac.com`. Guide 2, Step 6.
 - [ ] **Connect the domain to Netlify** and confirm HTTPS works; choose the primary address (with or without `www`).
 - [ ] **Update `site_url` and `display_url`** in `public/admin/config.yml`, and the Homepage URL of the GitHub OAuth app, to the real domain.
 - [ ] **Brevo** (confirmation e-mails + newsletter) — account, verified sender, authenticated domain, newsletter list, double opt-in template, API key, then five environment variables in Netlify. Guide: [docs/04-forms-newsletter-booking.md](docs/04-forms-newsletter-booking.md), Step 4.
@@ -169,7 +194,7 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 
 Guide 2, section "Two ways to go live". Everything done so far is valid for both. Decide before the domain is connected.
 
-- [ ] **Decide with the client:** Path A (site stays in your Netlify Pro team, her domain points at it, paid hosting arrangement in writing) or Path B (everything moves to her own accounts, as the brief asks).
+- [x] **Decide with the client:** decided 17 Dec, **Path A** (site stays in your Netlify Pro team, her domain points at it, paid hosting arrangement in writing). Path B (everything moves to her own accounts, as the brief asks) stays possible later.
 
 ### Path A — keep hosting in your team
 
