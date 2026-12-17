@@ -1,8 +1,222 @@
-# 3. Analytics — GTM, GA4, Search Console, Meta Pixel
+# 3. Analytics — Google Analytics 4 and Tag Manager, step by step
 
-Covers sections 5, 6, 7 and 11 of the brief. Everything on the **site side is already built**; this guide is the account setup, which needs the client's Google account.
+Rewritten on 17 Dec 2026 for the live site, `https://milicauzelac.rs`. Follow Parts A to F in order. The reference sections after them explain what the site already does.
 
-Menu names in Google's tools shift from time to time; look for the closest match if a label differs.
+**What you will have at the end:** the client sees how many people visit, where they come from, which pages they read, and how many send a form or click to book a call.
+
+**What the three tools are:**
+
+- **Google Analytics 4 (GA4)** collects and shows the numbers.
+- **Google Tag Manager (GTM)** is the container that loads Analytics onto the site. The site has one slot for a GTM ID; everything else is set up inside GTM, without touching the site's code.
+- **Search Console** shows how the site appears in Google search. It is already done (17 Dec).
+
+**Time:** about one hour. Only Part A needs the client (15 minutes).
+
+**Cost:** one publish of the site (15 Netlify credits), in Part B. Nothing else in this guide publishes the site.
+
+Menu names in Google's tools shift from time to time. If a label differs, look for the closest match.
+
+---
+
+## Before you start
+
+- [ ] The client is on a call, signed in to the Google account that should own the data.
+- [ ] You know which of your Google e-mail addresses she should add.
+- [ ] You can sign in to the panel at `https://milicauzelac.rs/admin/`.
+- [ ] A place to write down two codes: the **Measurement ID** (`G-…`) and the **Container ID** (`GTM-…`).
+
+---
+
+## Part A — With the client: create the two accounts (15 min)
+
+She does the clicking, on her screen, under her Google account.
+
+### A1. Google Analytics
+
+1. Open [analytics.google.com](https://analytics.google.com) and click **Start measuring**.
+2. **Account name:** `Milica Uzelac`. Leave the data-sharing boxes as they are and click **Next**.
+3. **Property name:** `Sajt`. **Reporting time zone:** Serbia. **Currency:** Serbian Dinar (RSD). Click **Next**.
+4. **Business details:** pick the closest industry and the size "Small". Click **Next**.
+5. **Business objectives:** tick **Generate leads**. Click **Create**.
+6. Accept the Terms of Service (choose Serbia in the country list first).
+7. **Choose a platform:** click **Web**.
+8. **Website URL:** `milicauzelac.rs`. **Stream name:** `Sajt`. Click **Create & continue**.
+9. A window with installation instructions opens. **Close it.** The site already contains the equivalent code.
+10. Write down the **Measurement ID**. It is at the top right of the stream page and looks like `G-XXXXXXXXXX`.
+
+### A2. Google Tag Manager
+
+1. Open [tagmanager.google.com](https://tagmanager.google.com) and click **Create account**.
+2. **Account name:** `Milica Uzelac`. **Country:** Serbia.
+3. **Container name:** `milicauzelac.rs`. **Target platform:** **Web**. Click **Create**.
+4. Accept the Terms of Service.
+5. A window with two code snippets opens. **Close it.** The site already contains the equivalent code.
+6. Write down the **Container ID**. It is at the top of the page and looks like `GTM-XXXXXXX`.
+
+### A3. She adds you, so you can do the rest alone
+
+1. **Analytics:** gear icon **Admin** (bottom left) → **Account access management** → blue **+** → **Add users** → your e-mail → role **Administrator** → **Add**.
+2. **Tag Manager:** **Admin** tab → in the **Account** column, **User Management** → blue **+** → **Add users** → your e-mail → Account permission **Administrator** → for the container tick **Publish** → **Invite**.
+3. You open [tagmanager.google.com](https://tagmanager.google.com) under your own account and accept the invitation shown at the top. Analytics needs no acceptance.
+
+The client is no longer needed after this.
+
+---
+
+## Part B — Connect Tag Manager to the site (5 min, one publish)
+
+1. Open the panel: `https://milicauzelac.rs/admin/`.
+2. Left menu: **Podešavanja** → **Opšta podešavanja**.
+3. Open the section **Analitika i kolačići**.
+4. In **Google Tag Manager ID**, paste the Container ID (`GTM-XXXXXXX`).
+5. Arrow next to **Save** → **Save and Publish**. Wait about a minute.
+
+That is the only change the site needs.
+
+---
+
+## Part C — Set up Tag Manager (20 min)
+
+All of this is in [tagmanager.google.com](https://tagmanager.google.com), inside the container `milicauzelac.rs`. Nothing here is live until Part D, step 8.
+
+### C1. Consent overview
+
+1. **Admin** tab → in the **Container** column, **Container Settings**.
+2. Under **Additional Settings**, tick **Enable consent overview**. Click **Save**.
+
+### C2. The Google tag (basic Analytics)
+
+1. Left menu **Tags** → **New**.
+2. Click **Tag Configuration** → **Google Tag**.
+3. **Tag ID:** the Measurement ID (`G-XXXXXXXXXX`).
+4. Click **Triggering** → choose **Initialization - All Pages**.
+5. Name the tag (top left) `GA4 – Google tag`. Click **Save**.
+
+### C3. Four variables
+
+Left menu **Variables** → scroll to **User-Defined Variables** → **New** → **Variable Configuration** → **Data Layer Variable**. Create these four, one at a time:
+
+| Name of the variable (top left) | Data Layer Variable Name |
+| --- | --- |
+| `dlv – form_name` | `form_name` |
+| `dlv – mesto` | `mesto` |
+| `dlv – naziv_stavke` | `naziv_stavke` |
+| `dlv – file_name` | `file_name` |
+
+### C4. One trigger for all the site's events
+
+1. Left menu **Triggers** → **New** → **Trigger Configuration** → **Custom Event**.
+2. **Event name:** paste this line exactly:
+
+```
+^(form_start|generate_lead|booking_click|booking_request|booking_complete|newsletter_signup|workshop_signup|file_download|email_click|phone_click|social_click|announcement_click|program_click)$
+```
+
+3. Tick **Use regex matching**.
+4. Leave **This trigger fires on** at **All Custom Events**.
+5. Name it `CE – događaji sajta`. Click **Save**.
+
+### C5. One tag that sends all of them to Analytics
+
+1. **Tags** → **New** → **Tag Configuration** → **Google Analytics** → **Google Analytics: GA4 Event**.
+2. **Measurement ID:** `G-XXXXXXXXXX`.
+3. **Event Name:** type `{{Event}}` (with the double curly brackets; it passes the event's own name through).
+4. Open **Event Parameters** → **Add parameter**, four rows:
+
+| Event Parameter | Value |
+| --- | --- |
+| `form_name` | `{{dlv – form_name}}` |
+| `mesto` | `{{dlv – mesto}}` |
+| `naziv_stavke` | `{{dlv – naziv_stavke}}` |
+| `file_name` | `{{dlv – file_name}}` |
+
+5. **Triggering:** choose `CE – događaji sajta`.
+6. Name the tag `GA4 – događaji sajta`. Click **Save**.
+
+---
+
+## Part D — Test, then publish the container (10 min)
+
+1. In Tag Manager, click **Preview** (top right). Enter `https://milicauzelac.rs` and click **Connect**. The site opens in a new window.
+2. On the site, click **Prihvati sve** in the cookie banner. **Until you do, the preview says it cannot connect. That is correct:** the site loads nothing from Google before consent. If the banner does not appear, click **Podešavanja kolačića** at the bottom of the page.
+3. Go back to the preview tab (Tag Assistant). It should now say **Connected**.
+4. On the site, do these and watch the left column of the preview after each:
+
+| Do this on the site | Event that should appear |
+| --- | --- |
+| Click **Zakaži uvodni razgovor** in the header | `booking_click` |
+| Type one letter in the contact form | `form_start` |
+| Send the contact form (write TEST in the message; the client gets the e-mail) | `generate_lead` |
+| Click the e-mail address in the footer | `email_click` |
+| Click the Instagram icon | `social_click` |
+
+5. Click any of those events in the left column. Under **Tags Fired** it should list `GA4 – događaji sajta`.
+6. In Analytics: **Admin** → **Data display** → **DebugView**. The same events should appear within a few seconds.
+7. Test the opposite. Open the site in a private window, click **Samo neophodni**, press F12, open the **Network** tab, type `google` in the filter and reload the page. There should be **no** request to `googletagmanager.com` or `google-analytics.com`.
+8. Back in Tag Manager: **Submit** (top right) → version name `Prva verzija` → **Publish**.
+
+From this moment the numbers are collected for every visitor who accepts cookies.
+
+---
+
+## Part E — Analytics settings (10 min)
+
+In [analytics.google.com](https://analytics.google.com) → **Admin**.
+
+### E1. Key events (the actions that count as results)
+
+**Data display** → **Key events** → **New key event**. Type each name exactly and save, one at a time:
+
+- `generate_lead`
+- `booking_request`
+- `booking_complete`
+- `workshop_signup`
+- `newsletter_signup`
+- `file_download`
+
+### E2. Custom dimensions (so the details show in reports)
+
+**Data display** → **Custom definitions** → **Create custom dimension**. Scope **Event** for all three:
+
+| Dimension name | Event parameter |
+| --- | --- |
+| `form_name` | `form_name` |
+| `mesto` | `mesto` |
+| `naziv_stavke` | `naziv_stavke` |
+
+### E3. Data retention
+
+**Data collection and modification** → **Data retention** → **Event data retention:** **14 months** → **Save**. The retention line in the privacy policy should name the same period.
+
+### E4. Switch off the duplicate form tracking
+
+**Data collection and modification** → **Data streams** → click the stream `Sajt` → gear icon next to **Enhanced measurement** → switch **Form interactions** off → **Save**. The site sends its own, more precise form events; leaving both on counts forms twice.
+
+### E5. Optional: leave your own visits out
+
+**Data streams** → the stream → **Configure tag settings** → **Show more** → **Define internal traffic** → **Create** → add your IP address and the client's. Then **Data collection and modification** → **Data filters** → **Internal Traffic** → set to **Active**. Home IP addresses change, so this is approximate.
+
+---
+
+## Part F — The next day: check that numbers arrive
+
+1. Analytics → **Reports** → **Realtime**. Open the site in another tab, accept cookies, and you should see yourself within a minute.
+2. A day later: **Reports** → **Acquisition** → **Traffic acquisition** should show the first visits.
+3. Send the client the tagged links from [UTM links](#utm-links-for-instagram-linkedin-and-newsletters) below, so visits from her profiles are named correctly.
+
+## If something does not work
+
+| What you see | Cause and fix |
+| --- | --- |
+| Preview never says Connected | Cookies were not accepted on the site, or Part B was not published. Check that `GTM-…` appears in the page source after accepting. |
+| Events appear in the preview but no tag fires | The regex in C4 was changed, or **Use regex matching** is not ticked. |
+| Tag fires but DebugView is empty | Wrong Measurement ID in C2 or C5, or an ad blocker in your browser. |
+| Realtime shows nothing after publishing | The container was saved but not published (Part D, step 8). |
+| Numbers look low | Visitors who decline cookies are not counted at all. That is how the site is built, see below. |
+
+---
+
+# Reference
 
 ## What is already in the site
 
@@ -34,111 +248,32 @@ Menu names in Google's tools shift from time to time; look for the closest match
 | `phone_click` | Click on the phone number | — |
 | `social_click` | Click on a social network icon | `mesto` (network) |
 | `announcement_click` | Click on the link in the announcement bar under the header | `mesto` (`baner`), `tekst_dugmeta` |
+| `program_click` | Click on a program's button (only while Programi is switched on) | `mesto` (program), `tekst_dugmeta` |
 | `kolacici_izbor` | Visitor saves a cookie choice | `analitika`, `marketing` (true/false) |
 
 `form_name` values: `kontakt`, `newsletter`, `prijava-radionica`, `zakazivanje`, `upit-program`.
 
-`booking_click` and `booking_complete` are separate on purpose, as the brief asks: a click is interest, a completed booking is a result. **`booking_complete` could not be tested before a real calendar is connected** — verify it in Step 5.
+`kolacici_izbor` is left out of the trigger in C4 on purpose: it is a technical signal, not something to report on.
 
----
+`booking_click` and `booking_complete` are separate on purpose, as the brief asks: a click is interest, a completed booking is a result.
 
-## Step 1 — Create the accounts (client's Google account)
+## `booking_complete`, once a booking calendar is connected
 
-All under the **client's** Google account; they then add you.
+`booking_complete` cannot be tested before a real calendar is connected. After the calendar link is set (guide 4), make one real test booking on `/zakazivanje/` with GTM Preview open and cookies accepted. `booking_complete` should fire when the calendar shows its confirmation screen.
 
-1. **Google Analytics:** [analytics.google.com](https://analytics.google.com) → Start measuring → account name `Milica Uzelac` → property name `Sajt` → time zone **Serbia**, currency **RSD** → platform **Web** → enter the site URL → you get a **Measurement ID** like `G-XXXXXXXXXX`.
-2. **Google Tag Manager:** [tagmanager.google.com](https://tagmanager.google.com) → Create account → container name = the domain → target platform **Web** → you get a **Container ID** like `GTM-XXXXXXX`. Close the popup with the code snippets — the site already contains the equivalent code.
-3. **Give yourself access:** GA4 → Admin → Account access management → add your e-mail as *Editor*. GTM → Admin → User management → add your e-mail with *Publish* permission.
+If it does not: calendar tools change their embed messages. The listener is at the bottom of [`src/pages/zakazivanje.astro`](../src/pages/zakazivanje.astro). As a dependable fallback, both Cal.com and Calendly can redirect to a page after booking. Set that to `https://milicauzelac.rs/hvala/?zakazano=1` and create a GTM *Page View* trigger on that URL which fires a `booking_complete` event.
 
-## Step 2 — Connect GTM to the site
+## Google Search Console — done on 17 Dec 2026
 
-In the CMS: **Podešavanja → Opšta podešavanja → Analitika i kolačići → Google Tag Manager ID** → paste `GTM-XXXXXXX` → **Save and Publish**.
+Set up as a **Domain** property for `milicauzelac.rs`. The proof is a TXT record (`google-site-verification=…`) in Netlify DNS; it must stay there. The sitemap `https://milicauzelac.rs/sitemap-index.xml` is submitted, and the client is added as Owner.
 
-That is the only change the site needs. Everything else happens inside GTM.
+To do the same for another site:
 
-## Step 3 — Configure GTM
-
-### 3a. Consent settings
-
-GTM → Admin → Container settings → tick **Enable consent overview**. The site already sends the consent state, and Google's own tags (GA4, Ads) respect it automatically.
-
-### 3b. Google tag (GA4 base)
-
-Tags → New → **Google Tag** → Tag ID: `G-XXXXXXXXXX` → Trigger: **Initialization – All Pages** → name it `GA4 – Google tag` → Save.
-
-### 3c. Data layer variables
-
-Variables → User-defined variables → New → **Data Layer Variable**. Create one for each:
-
-| Variable name | Data Layer Variable Name |
-| --- | --- |
-| `dlv – form_name` | `form_name` |
-| `dlv – mesto` | `mesto` |
-| `dlv – naziv_stavke` | `naziv_stavke` |
-| `dlv – file_name` | `file_name` |
-
-### 3d. One trigger for all site events
-
-Triggers → New → **Custom Event** → Event name:
-
-```
-^(form_start|generate_lead|booking_click|booking_request|booking_complete|newsletter_signup|workshop_signup|file_download|email_click|phone_click|social_click)$
-```
-
-Tick **Use regex matching** → name it `CE – događaji sajta` → Save.
-
-### 3e. One GA4 event tag for all of them
-
-Tags → New → **Google Analytics: GA4 Event** →
-
-- Measurement ID: `G-XXXXXXXXXX`
-- Event name: `{{Event}}` (the built-in variable — it passes the event name through unchanged)
-- Event parameters:
-
-| Parameter | Value |
-| --- | --- |
-| `form_name` | `{{dlv – form_name}}` |
-| `mesto` | `{{dlv – mesto}}` |
-| `naziv_stavke` | `{{dlv – naziv_stavke}}` |
-| `file_name` | `{{dlv – file_name}}` |
-
-- Trigger: `CE – događaji sajta`
-- Name: `GA4 – događaji sajta` → Save.
-
-### 3f. Test, then publish
-
-1. GTM → **Preview** → enter the site URL. A debug panel opens next to the site.
-2. On the site, **accept cookies** (otherwise nothing loads — that is correct behaviour).
-3. Click a booking button, start and send a form, click the e-mail. Each should appear in the debug panel's left column and show the GA4 tag as *Fired*.
-4. In GA4: Admin → **DebugView** — the same events should appear within seconds.
-5. Also test the opposite: open the site in a private window, choose **Samo neophodni**, and confirm in the browser's Network tab that no request goes to `googletagmanager.com` or `google-analytics.com`.
-6. Back in GTM → **Submit → Publish**.
-
-## Step 4 — GA4 settings
-
-1. **Key events** (Admin → Data display → Key events → New key event). Add: `generate_lead`, `booking_complete`, `booking_request`, `workshop_signup`, `newsletter_signup`, `file_download`. An event can only be marked after GA4 has received it at least once, so do this after Step 3f.
-2. **Custom dimensions** (Admin → Data display → Custom definitions → Create custom dimension), scope *Event*: `form_name`, `mesto`, `naziv_stavke`. Without this, the parameters are collected but not visible in reports.
-3. **Data retention:** Admin → Data collection and modification → Data retention → set to **14 months**. Write the same number into the privacy policy (section 4).
-4. **Enhanced measurement:** Admin → Data streams → your stream → leave on. Turn **Form interactions** *off* there — the site sends its own, more precise form events, and leaving both on would double count.
-5. **Internal traffic:** Data streams → Configure tag settings → Define internal traffic → add the client's and your IP, so your own visits do not skew the numbers.
-
-## Step 5 — `booking_complete` once the calendar is connected
-
-After the calendar link is set (guide 4), make one real test booking on `/zakazivanje/` with GTM Preview open and cookies accepted. `booking_complete` should fire when the calendar shows its confirmation screen.
-
-If it does not: calendar tools change their embed messages. The listener is at the bottom of [`src/pages/zakazivanje.astro`](../src/pages/zakazivanje.astro). As a dependable fallback, both Cal.com and Calendly can redirect to a page after booking — set that to `https://DOMAIN/hvala/?zakazano=1` and create a GTM *Page View* trigger on that URL which fires a `booking_complete` event.
-
----
-
-## Google Search Console (do this on day one)
-
-1. [search.google.com/search-console](https://search.google.com/search-console) → Add property.
-2. **Preferred — Domain property:** enter the bare domain → Google shows a TXT record → add it at the domain registrar's DNS panel → Verify. This covers every variant of the address.
-3. **Alternative — URL prefix property:** choose "HTML tag" → copy only the value inside `content="…"` → CMS: **Podešavanja → Analitika i kolačići → Google Search Console — kod za verifikaciju** → Save and Publish → Verify.
-4. Sitemaps → enter `sitemap-index.xml` → Submit.
-5. Settings → Users and permissions → add your e-mail.
-
-The sitemap only lists real pages once indexing is switched on in the site settings. Until then `robots.txt` blocks everything, so submit the sitemap **after** launch.
+1. [search.google.com/search-console](https://search.google.com/search-console) → Add property → **Domain** → enter the bare domain.
+2. Copy the TXT record Google shows. In Netlify: Domain management → Options next to the domain → Go to DNS panel → Add new record → type TXT, name `@`, value = the copied text.
+3. Back in Search Console, click **Verify**.
+4. Sitemaps → enter the sitemap address → Submit.
+5. Settings → Users and permissions → add the other people.
 
 ## Meta Pixel (later, when ads start)
 
@@ -148,22 +283,23 @@ When the client starts advertising:
 
 1. Meta Business Suite (client's account) → Events Manager → Connect data sources → Web → **Meta Pixel** → copy the Pixel ID.
 2. GTM → Tags → New → Custom HTML → paste Meta's base pixel code → **Advanced settings → Consent settings → Require additional consent for tag to fire → `ad_storage`** → Trigger: All Pages.
-3. Add a second Custom HTML tag for conversions, e.g. `fbq('track', 'Lead');`, with the trigger from 3d limited to `generate_lead|workshop_signup|booking_complete`, and the same consent requirement.
+3. Add a second Custom HTML tag for conversions, e.g. `fbq('track', 'Lead');`, with a Custom Event trigger limited to `generate_lead|workshop_signup|booking_complete`, and the same consent requirement.
 4. Add Meta to the privacy and cookie policies (the cookie policy already lists `_fbp`).
 5. Test with the Meta Pixel Helper browser extension: no pixel requests before accepting marketing cookies, requests after.
 
 ## UTM links for Instagram, LinkedIn and newsletters
 
-GA4 reads UTM tags automatically — no site work is needed. The client only has to use tagged links when sharing.
+GA4 reads UTM tags automatically, with no site work. The client only has to use tagged links when sharing.
 
 | Where the link is placed | Link |
 | --- | --- |
-| Instagram bio | `https://DOMAIN/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
-| Instagram story | `https://DOMAIN/?utm_source=instagram&utm_medium=social&utm_campaign=story` |
-| Instagram, workshop post | `https://DOMAIN/rad-sa-mnom/grupne-radionice/NAZIV/?utm_source=instagram&utm_medium=social&utm_campaign=radionica-NAZIV` |
-| LinkedIn post | `https://DOMAIN/?utm_source=linkedin&utm_medium=social&utm_campaign=objava` |
-| Facebook ad | `https://DOMAIN/?utm_source=facebook&utm_medium=paid_social&utm_campaign=NAZIV-KAMPANJE` |
-| Newsletter | `https://DOMAIN/blog/NAZIV/?utm_source=newsletter&utm_medium=email&utm_campaign=2027-01` |
+| Instagram bio | `https://milicauzelac.rs/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
+| Instagram story | `https://milicauzelac.rs/?utm_source=instagram&utm_medium=social&utm_campaign=story` |
+| Instagram, workshop post | `https://milicauzelac.rs/rad-sa-mnom/grupne-radionice/NAZIV/?utm_source=instagram&utm_medium=social&utm_campaign=radionica-NAZIV` |
+| LinkedIn post | `https://milicauzelac.rs/?utm_source=linkedin&utm_medium=social&utm_campaign=objava` |
+| TikTok bio | `https://milicauzelac.rs/?utm_source=tiktok&utm_medium=social&utm_campaign=bio` |
+| Facebook ad | `https://milicauzelac.rs/?utm_source=facebook&utm_medium=paid_social&utm_campaign=NAZIV-KAMPANJE` |
+| Newsletter | `https://milicauzelac.rs/blog/NAZIV/?utm_source=newsletter&utm_medium=email&utm_campaign=2027-01` |
 
 Rules that keep reports clean: always lowercase, no spaces (use `-`), and always the same spelling for a source (`instagram`, never `Instagram` or `ig`). Google's free **Campaign URL Builder** makes these links without typing.
 
@@ -178,8 +314,8 @@ Where to read the results: GA4 → Reports → Acquisition → **Traffic acquisi
 | Most visited pages | Engagement → Pages and screens |
 | Organic search | Search Console → Performance (clicks, impressions, queries, position) |
 | Lead conversion | Engagement → Events → `generate_lead` ÷ Users |
-| Booking conversion | `booking_complete` (and `booking_request`) ÷ `booking_click` |
-| Newsletter growth | `newsletter_signup` per month, compared with the list size in the newsletter tool |
+| Booking conversion | `booking_request` (and later `booking_complete`) ÷ `booking_click` |
+| Newsletter growth | `newsletter_signup` per month |
 | Workshop conversion | `workshop_signup` ÷ views of the workshop page |
 
-A saved **Exploration** in GA4 (Explore → Free form) with these metrics saves the client from clicking through reports each month. Looker Studio can turn the same data into a one-page dashboard if they want something to glance at.
+A saved **Exploration** in GA4 (Explore → Free form) with these metrics saves the client from clicking through reports each month. Looker Studio can turn the same data into a one-page dashboard if she wants something to glance at.

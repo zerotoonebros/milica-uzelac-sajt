@@ -70,10 +70,10 @@ Targets from the brief: LCP ≤ 2.5 s, INP < 200 ms, CLS < 0.1. INP can only be 
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Google Analytics 4 | 🔧 | [03-analytics.md](03-analytics.md), Steps 1–4 |
+| Google Analytics 4 | 🔧 | [03-analytics.md](03-analytics.md), Parts A–F |
 | Google Tag Manager | ✅ site side · 🔧 container | Paste the GTM ID in the CMS |
 | Google Search Console | 🔧 | Guide 3 |
-| Podešeni GA4 događaji i key events | ✅ events sent · 🔧 GTM tag + key events | Guide 3, Steps 3–4 |
+| Podešeni GA4 događaji i key events | ✅ events sent · 🔧 GTM tag + key events | Guide 3, Parts C–E |
 | UTM praćenje | ✅ | Works automatically; link table in guide 3 |
 | Predviđena integracija Meta Pixel-a | ✅ | Marketing consent category exists; steps in guide 3 |
 | Cookie consent i Google Consent Mode | ✅ | Accept / reject / customize; changeable from the footer |
@@ -87,7 +87,7 @@ Targets from the brief: LCP ≤ 2.5 s, INP < 200 ms, CLS < 0.1. INP can only be 
 | Backup i zaštita sajta | ✅ | Full history in GitHub; security headers set; 🔧 enable 2FA on the client's GitHub |
 | Svi vlasnički pristupi predati klijentu | 🔧 👤 | [02](02-go-live.md), Step 0 |
 | Testirane kontakt forme i prijave | ✅ locally · 🔧 live | Validation and success states tested locally. Real delivery must be tested after deploy. |
-| Testirani analitički događaji u GA4 DebugView-u | 🔧 | Guide 3, Step 3f. Events confirmed in the page's data layer locally. |
+| Testirani analitički događaji u GA4 DebugView-u | 🔧 | Guide 3, Part D. Events confirmed in the page's data layer locally. |
 | Obuka za samostalno upravljanje sajtom | ✅ handbook · 🔧 walkthrough | [UPUTSTVO-ZA-UREDJIVANJE.md](UPUTSTVO-ZA-UREDJIVANJE.md) + a 30-minute call |
 | Dogovoreno održavanje i tehnička podrška | 👤 🔧 | Agree in writing (domain renewal, plan, updates) |
 

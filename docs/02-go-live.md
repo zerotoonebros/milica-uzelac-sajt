@@ -12,19 +12,19 @@ Menu names in GitHub and Netlify change now and then; if a label differs slightl
 
 ---
 
-## Current state (20 Nov 2026)
+## Current state (17 Dec 2026)
 
-A preview is live, set up under the developer's own accounts for now:
+The site is live on the client's domain, hosted in the developer's accounts (Path A):
 
 | | |
 | --- | --- |
-| Preview address | **https://milica-uzelac.netlify.app** |
+| Address | **https://milicauzelac.rs** (primary). `milicauzelac.com`, the `www` versions and `milica-uzelac.netlify.app` redirect to it (rules in `netlify.toml`). Both domains are registered in the client's name at Loopia and use Netlify DNS. |
 | Code | **Public** GitHub repository **zerotoonebros/milica-uzelac-sajt** (developer's account; to be transferred to the client later). Made public on 20 Nov 2026 — see the note under Step 1. Client `MilicaUz12` is a collaborator. |
 | Netlify project | `milica-uzelac`, in the developer's team (Pro plan since 23 Nov 2026; credits shared with the developer's other project) |
 | Publishing | **Linked to GitHub.** Every push to `main` rebuilds and publishes the site automatically (15 credits each). |
-| Forms | Detection enabled; all five forms are registered and tested on the live site (23 Nov 2026). E-mail notifications go to the developer and the client (Step 7). |
+| Forms | Detection enabled; all five forms are registered and tested on the live site (23 Nov 2026). E-mail notifications go to the client only since 17 Dec 2026 (Step 7). |
 | Editing panel (`/admin/`) | **Working since 19 Nov 2026.** Sign-in through GitHub (OAuth app "Milica Uzelac CMS" under `zerotoonebros`), and **Save and Publish** puts a change live. Confirmed for the client's own account on 20 Nov 2026. |
-| Google | Hidden: indexing is switched off in the site settings. |
+| Google | Indexing switched on 17 Dec 2026. Search Console verified as a Domain property (TXT record in Netlify DNS), sitemap submitted. Analytics and Tag Manager not connected yet: [03-analytics.md](03-analytics.md). |
 
 **Steps 1, 2 and 3 below are done.** Still to do:
 

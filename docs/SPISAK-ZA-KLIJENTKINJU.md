@@ -1,8 +1,8 @@
 # Šta još treba da se uradi pre objave sajta
 
-Sajt je gotov i radi: https://milica-uzelac.netlify.app. Ono što je na njemu sada su **primeri tekstova i fotografija** koje sam napisao da bi se videlo kako sve izgleda. Pre nego što sajt postane javan, treba da ih zameniš svojim.
+Sajt je gotov i radi: https://milicauzelac.rs. Ono što je na njemu sada su **primeri tekstova i fotografija** koje sam napisao da bi se videlo kako sve izgleda. Pre nego što sajt postane javan, treba da ih zameniš svojim.
 
-Skoro sve menjaš **sama, u panelu** (https://milica-uzelac.netlify.app/admin/), isto kao što si već menjala početnu stranicu. Ovaj spisak kaže šta treba da se popuni i **gde to stoji u panelu**. Kako panel radi, podsetnik je u uputstvu `UPUTSTVO-ZA-UREDJIVANJE.md`.
+Skoro sve menjaš **sama, u panelu** (https://milicauzelac.rs/admin/), isto kao što si već menjala početnu stranicu. Ovaj spisak kaže šta treba da se popuni i **gde to stoji u panelu**. Kako panel radi, podsetnik je u uputstvu `UPUTSTVO-ZA-UREDJIVANJE.md`.
 
 Podsetnik: **Save** samo čuva izmenu, **Save and Publish** (strelica pored dugmeta) objavljuje sajt. Dok radiš na više stvari, klikni Save, pa na kraju jednom Save and Publish.
 

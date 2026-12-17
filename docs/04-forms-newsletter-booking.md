@@ -88,7 +88,7 @@ To let visitors pick a slot themselves:
 
 The form on `/zakazivanje/` is replaced by a **Prikaži kalendar** button. The calendar loads only when the visitor clicks it, so nothing is sent to the calendar company before that, and the page stays fast.
 
-Then verify the `booking_complete` event as described in [03-analytics.md](03-analytics.md), Step 5, and name the calendar service in the privacy policy.
+Then verify the `booking_complete` event as described in [03-analytics.md](03-analytics.md), section "booking_complete, once a booking calendar is connected", and name the calendar service in the privacy policy.
 
 ## PDF downloads (brief: "later")
 
