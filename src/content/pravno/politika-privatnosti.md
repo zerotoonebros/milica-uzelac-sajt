@@ -1,6 +1,6 @@
 ---
 naslov: Politika privatnosti
-azurirano: "2026-11-13"
+azurirano: 2026-11-13
 seo_naslov: Politika privatnosti
 seo_opis: Kako se na ovom sajtu prikupljaju, koriste i čuvaju podaci o ličnosti, i koja prava imaš u vezi sa svojim podacima.
 ---
@@ -9,10 +9,8 @@ Tvoja privatnost mi je važna. Ova politika objašnjava koje podatke prikupljam 
 
 ## 1. Ko obrađuje tvoje podatke (rukovalac)
 
-**[Upisati: puno ime i prezime ili poslovno ime, npr. Milica Uzelac PR …]**
-Adresa: [upisati adresu sedišta]
-Matični broj / PIB: [upisati ako postoji]
-E-mail za pitanja o privatnosti: [upisati e-mail]
+**Milica Uzelac**
+E-mail za pitanja o privatnosti: milicauzelac.coaching@gmail.com
 
 ## 2. Koje podatke prikupljam i zašto
 
@@ -32,9 +30,9 @@ Preko sajta ne prikupljam posebne vrste podataka (npr. podatke o zdravlju). Moli
 
 Za rad sajta koristim usluge pouzdanih pružalaca koji podatke obrađuju isključivo po mom nalogu:
 
-- **Netlify, Inc.** — hosting sajta i prijem poruka sa formi
-- **[Upisati: servis za newsletter i slanje e-pošte, npr. Brevo / MailerLite]** — slanje newslettera i potvrda
-- **[Upisati: servis za zakazivanje, npr. Cal.com / Calendly]** — zakazivanje termina
+- **Netlify, Inc., Loopia** — hosting sajta i prijem poruka sa formi
+- **Brevo** — slanje newslettera i potvrda
+- **Calendly** — zakazivanje termina
 - **Google Ireland Ltd.** — Google Analytics i Google Tag Manager (samo uz tvoju saglasnost)
 - **Meta Platforms Ireland Ltd.** — Meta Pixel (samo uz tvoju saglasnost, ako je aktiviran)
 
@@ -44,10 +42,10 @@ Podatke ne prodajem i ne ustupam trećim licima u njihove sopstvene svrhe.
 
 ## 4. Koliko dugo čuvam podatke
 
-- **Upiti i poruke:** do [upisati rok, npr. 12 meseci] od poslednje komunikacije
-- **Prijave na radionice:** do [upisati rok] nakon održane radionice, odnosno koliko nalažu propisi o računovodstvu
+- **Upiti i poruke:** dok je potrebna za komunikaciju, ili do zahteva za brisanje
+- **Prijave na radionice:** dok je potrebna za komunikaciju, ili do zahteva za brisanje
 - **Newsletter:** dok se ne odjaviš
-- **Analitički podaci:** do [upisati rok podešen u Google Analytics-u, npr. 14 meseci]
+- **Analitički podaci:** do 14 meseci
 
 Nakon isteka roka podaci se brišu ili trajno anonimizuju.
 
