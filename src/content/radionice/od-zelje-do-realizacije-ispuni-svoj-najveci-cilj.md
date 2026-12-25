@@ -7,7 +7,7 @@ format: uzivo
 lokacija: Mileševska 34a, Vračar, Beograd
 cena: 4.500 RSD
 broj_mesta: ''
-status: prijave-otvorene
+status: zavrseno
 slika: /src/assets/uploads/od-zelje-do-realizacije-ispuni-svoj-najveci-cilj-vision-board-i-coaching-radionica.webp
 slika_alt: Milica i Smilja su na slici. Ovo je vizual za njihovu vision board i coaching radionicu Od želje do cilja. Ispuni svoj najveći cilj.
 za_koga:
