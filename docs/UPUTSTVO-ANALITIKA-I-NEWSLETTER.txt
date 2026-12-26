@@ -1,0 +1,181 @@
+ANALITIKA I NEWSLETTER - ŠTA SMO PODESILI I KAKO SE KORISTI
+Sajt: https://milicauzelac.rs
+Podešeno: 26. decembra 2026.
+
+
+UKRATKO
+-------
+
+Podesili smo četiri alata. Svi su na tvoje ime i ti si vlasnica svakog naloga.
+
+  1. Google Analytics   - pokazuje koliko ljudi dolazi na sajt i šta rade na njemu.
+  2. Google Tag Manager - povezuje sajt sa Analytics-om. Ovde ne radiš ništa.
+  3. Search Console     - pokazuje kako te ljudi nalaze na Google-u. (Podešeno 17. decembra.)
+  4. Brevo              - šalje potvrdne mejlove posetiocima i služi za newsletter.
+
+Sve radi samo od sebe. Ti samo gledaš brojeve i, kad poželiš, šalješ newsletter.
+
+Meniji u ovim alatima su na engleskom, pa su nazivi ovde napisani onako kako ih vidiš na ekranu.
+
+
+1. GOOGLE ANALYTICS - KO DOLAZI NA SAJT
+---------------------------------------
+
+Gde:     https://analytics.google.com
+Prijava: tvoj Google nalog, isti kojim si ga danas otvorila.
+
+Šta gledaš (meni sa leve strane, "Reports"):
+
+  Realtime
+      Ko je na sajtu baš sada.
+
+  Acquisition > Traffic acquisition
+      Odakle ljudi dolaze: Google, Instagram, LinkedIn, direktno...
+
+  Engagement > Pages and screens
+      Koje stranice se najviše čitaju.
+
+  Engagement > Events
+      Šta su ljudi uradili na sajtu. Najvažniji događaji:
+
+      generate_lead       neko ti je poslao poruku preko forme
+      booking_request     neko je poslao zahtev za uvodni razgovor
+      booking_click       neko je kliknuo na dugme "Zakaži uvodni razgovor"
+      workshop_signup     neko se prijavio na radionicu
+      newsletter_signup   neko se prijavio na newsletter
+      email_click         neko je kliknuo na tvoju e-mail adresu
+      social_click        neko je kliknuo na ikonicu društvene mreže
+
+Važno da znaš:
+
+  - Prvi brojevi se vide za dan-dva. Realtime radi odmah.
+  - Broje se samo posetioci koji prihvate kolačiće. Ko klikne "Samo neophodni",
+    ne broji se. Zato su brojevi uvek nešto manji od stvarne posete. To je
+    namerno, zbog zakona o privatnosti.
+  - Analytics ne vidi imena, mejlove ni poruke. Vidi samo da se nešto desilo.
+  - Poruke sa formi i dalje stižu na tvoj mejl, kao i do sada.
+
+Predlog: jednom mesečno pogledaj koliko je bilo posetilaca, odakle su došli,
+koje su stranice najčitanije i koliko je bilo poruka i prijava.
+
+
+2. GOOGLE TAG MANAGER - NE DIRAŠ
+--------------------------------
+
+Gde: https://tagmanager.google.com
+
+Ovo je "kutija" preko koje sajt šalje podatke u Analytics. Sve je u njoj
+podešeno i objavljeno. Nema potrebe da je otvaraš.
+
+Molim te da u njoj ništa ne menjaš i ne brišeš. Ako se nešto obriše,
+Analytics prestaje da dobija podatke.
+
+
+3. SEARCH CONSOLE - KAKO TE NALAZE NA GOOGLE-U
+----------------------------------------------
+
+Gde:     https://search.google.com/search-console
+Prijava: tvoj Google nalog. Sajt milicauzelac.rs se pojavi sam, gore levo.
+
+Šta gledaš: "Performance" u meniju levo.
+
+  Clicks        koliko puta je neko kliknuo na tvoj sajt u Google pretrazi
+  Impressions   koliko puta se sajt pojavio u pretrazi
+  Queries       koje reči su ljudi kucali
+
+Sajt je Google-u otvoren tek 17. decembra, pa su brojevi u prvim nedeljama mali.
+To je normalno i raste s vremenom.
+
+
+4. BREVO - POTVRDNI MEJLOVI I NEWSLETTER
+----------------------------------------
+
+Gde:     https://app.brevo.com
+Prijava: mejl i lozinka kojima si danas otvorila nalog.
+
+Brevo radi dve stvari.
+
+A) Potvrdni mejlovi - rade sami
+
+   Kad neko pošalje poruku, zahtev za razgovor ili prijavu na radionicu,
+   automatski dobije kratak mejl da je to stiglo.
+
+   - Mejl stiže sa adrese kontakt@milicauzelac.rs, potpisan tvojim imenom.
+   - Ako ti ta osoba odgovori na njega, odgovor stiže u tvoj Gmail.
+   - Ti ne radiš ništa. Poruku te osobe i dalje dobijaš na svoj mejl kao i pre.
+
+B) Newsletter
+
+   Svako ko se na sajtu prijavi na newsletter upisuje se sam u listu "Newsletter".
+   Listu vidiš ovde: CRM > Contacts > Lists > Newsletter.
+
+   Kako šalješ newsletter:
+
+     1. Marketing > Campaigns > Create campaign > Email.
+     2. Upiši naziv kampanje (vidiš ga samo ti).
+     3. Sender (pošiljalac): Milica Uzelac, kontakt@milicauzelac.rs.
+     4. Recipients (primaoci): lista "Newsletter".
+     5. Subject: naslov mejla.
+     6. Design: napiši i uredi mejl.
+     7. Pošalji probni mejl sebi ("Send a test") i pogledaj ga i na telefonu.
+     8. Send now, ili Schedule ako želiš da ode kasnije.
+
+   Nazivi dugmića mogu malo da se razlikuju; redosled je ovaj.
+
+   Obavezno pre slanja: u podešavanjima kampanje postoji opcija za drugu adresu
+   za odgovore ("Reply-to"). Uključi je i upiši svoj Gmail. Adresa
+   kontakt@milicauzelac.rs služi samo za slanje i nema svoje sanduče, pa bi se
+   odgovori na newsletter bez toga izgubili.
+
+   Važno da znaš:
+
+   - Link za odjavu Brevo dodaje sam u svaki newsletter. Ne briši ga.
+   - Besplatan paket dozvoljava 300 mejlova dnevno. To je za sada više nego dovoljno.
+   - Pre prvog newslettera uradićemo zajedno još jednu stvar: mejl "potvrdi
+     prijavu", koji svako dobije kad se prijavi. Javi mi se pre nego što
+     pošalješ prvi newsletter.
+   - Nemoj sama da dodaješ ljude u listu bez njihove saglasnosti.
+
+
+LINKOVI ZA INSTAGRAM, LINKEDIN I NEWSLETTER
+-------------------------------------------
+
+Kad deliš link ka sajtu, koristi ove linkove umesto običnog. Vode na isti sajt,
+a Analytics po njima zna odakle je ko došao.
+
+  Instagram, opis profila (bio):
+  https://milicauzelac.rs/?utm_source=instagram&utm_medium=social&utm_campaign=bio
+
+  Instagram, story:
+  https://milicauzelac.rs/?utm_source=instagram&utm_medium=social&utm_campaign=story
+
+  LinkedIn, objava:
+  https://milicauzelac.rs/?utm_source=linkedin&utm_medium=social&utm_campaign=objava
+
+  TikTok, opis profila:
+  https://milicauzelac.rs/?utm_source=tiktok&utm_medium=social&utm_campaign=bio
+
+Za link ka određenoj radionici ili blog tekstu, javi mi se i poslaću ti gotov link.
+
+
+ŠTA NE TREBA DIRATI
+-------------------
+
+  - U Brevu: API ključ (Settings > SMTP & API), pošiljaoca i domen
+    (Settings > Senders, domains, IPs). Sajt preko njih šalje mejlove.
+    Ako se obrišu, potvrdni mejlovi staju.
+  - U Tag Manageru: ništa.
+  - U Analytics-u i Tag Manageru: nemoj da uklanjaš mene sa spiska korisnika,
+    da bih mogao da pomognem kad nešto zatreba.
+  - Nemoj da pišeš novi mejl na kontakt@milicauzelac.rs. Ta adresa ne prima poštu.
+
+
+KADA DA MI SE JAVIŠ
+-------------------
+
+  - Pre prvog newslettera.
+  - Ako posetioci kažu da ne dobijaju potvrdni mejl.
+  - Ako Analytics nekoliko dana ne pokazuje nijednu posetu.
+  - Kad budeš htela plaćene oglase (Instagram, Facebook). Tada se dodaje još
+    jedan alat.
+  - Kad god nešto na ovim ekranima nije jasno. Pošalji mi sliku ekrana.

@@ -1,6 +1,32 @@
 # What is left to do
 
-Status as of **17 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+Status as of **26 Dec 2026** (sections 1–9 below were last reviewed on 23 Nov). Tick items off as they are done. Details for every item are in the guide named next to it.
+
+## Where we left off (26 Dec) — analytics and Brevo call with the client
+
+Done on the call and right after it:
+
+- **Google Analytics 4**, under the client's Google account: account `Milica Uzelac`, property `milicauzelac.rs`, Measurement ID `G-GEGLF47F32`. You are Administrator.
+- **Google Tag Manager**, under her account: container `GTM-KCK7N3VT`, entered in the panel and live since the 19:51 publish. Two tags (`GA4 – Google tag`, `GA4 – događaji sajta`), one trigger, four variables. Tested in Preview (`generate_lead`, `email_click`, `social_click` fired the event tag), then published. Live container is **version 3**: in the container's Settings, **Form interactions** and **File downloads** are off under automatic event detection, and **Allow user-provided data capabilities** is off (you switched them; not visible from outside).
+- **Analytics settings:** six key events (`generate_lead`, `booking_request`, `booking_complete`, `workshop_signup`, `newsletter_signup`, `file_download`, no default value), three custom dimensions (`form_name`, `mesto`, `naziv_stavke`), retention 14 months, Form interactions and File downloads off under Enhanced measurement.
+- **Brevo**, under her account, brought forward from "postponed": domain `milicauzelac.rs` authenticated (four DNS records in Netlify DNS: `brevo-code` TXT, two DKIM CNAMEs, `_dmarc` TXT), sender `kontakt@milicauzelac.rs`, list `Newsletter`, restricted API key (Transactional email: All; Contacts: write). Five variables in Netlify: `BREVO_API_KEY`, `MEJL_POSILJAOCA`, `MEJL_ZA_ODGOVOR`, `IME_POSILJAOCA`, `BREVO_LISTA_ID`.
+- **Reply-to:** `kontakt@milicauzelac.rs` has no mailbox (the domain has no mail records), so the form function now sends replies to the address in `MEJL_ZA_ODGOVOR`, her Gmail (commit ff124d2). Tested live by you: the confirmation arrives from `kontakt@milicauzelac.rs` and Reply is addressed to her Gmail.
+- **Consent, checked live from outside after the container was published:** a first-time visitor and a visitor who chose "Samo neophodni" get no request to Google and no Tag Manager script.
+
+For the client: [docs/UPUTSTVO-ANALITIKA-I-NEWSLETTER.txt](docs/UPUTSTVO-ANALITIKA-I-NEWSLETTER.txt), a plain-text explanation in Serbian of what each tool is for and how she uses it (written 26 Dec, to send to her). Its Brevo campaign steps were written from knowledge, not clicked through.
+
+**Session closed on 26 Dec, evening:** everything is pushed, the local folder equals GitHub. The only publish that day was yours from the panel at 19:51 (Tag Manager ID, with the reply-to change); the documentation commits are `[skip ci]`.
+
+Still open from this session:
+
+1. **Newsletter list check** — the client looks in Brevo (CRM → Contacts → Lists → `Newsletter`) for the address you signed up with from the site footer.
+2. **Next day:** Analytics → Reports → Realtime shows a visit after cookies are accepted; a day later the Events page stops saying "No stream data detected".
+3. **UTM links** for Instagram, LinkedIn and the newsletter go to the client (table at the bottom of [docs/03-analytics.md](docs/03-analytics.md)).
+4. **Optional:** link Search Console in Analytics (Admin → Product links → Search Console links).
+5. **Double opt-in template** in Brevo, before her first newsletter. Only she can make it (free plan, one user). Until then people who tick the newsletter box go straight onto the list. Its number goes into Netlify as `BREVO_DOI_SABLON_ID`.
+6. **Brevo key:** it expires after 90 days without use, whatever expiry was chosen. If confirmations stop, check Netlify → Logs → Functions → `submission-created` first.
+7. **Found while checking consent:** when a visitor first accepts and later switches to "Samo neophodni", Google stops loading but the two `_ga` cookies already set stay in the browser until they expire. Removing them on withdrawal is a small change in `src/layouts/Osnovni.astro` and needs one publish. Not done; your call.
+8. A message sent to `kontakt@milicauzelac.rs` as a new e-mail (not a reply) bounces. A forwarding service on the domain would cover it; not needed for the site to work.
 
 ## Where we left off (17 Dec) — domain call with the client
 
@@ -175,13 +201,15 @@ Everything on the site now is a draft I wrote. Full table: [docs/05-launch-check
 - [x] **Domain** — registered 17 Dec in the client's name at Loopia: `milicauzelac.rs` and `milicauzelac.com`. Guide 2, Step 6.
 - [x] **Connect the domain to Netlify** — done 17 Dec. Primary address `https://milicauzelac.rs` (no `www`), HTTPS works, every other address redirects to it.
 - [x] **Update `site_url` and `display_url`** in `public/admin/config.yml`, and the Homepage URL of the GitHub OAuth app — done 17 Dec.
-- [ ] **Brevo** (confirmation e-mails + newsletter) — account, verified sender, authenticated domain, newsletter list, double opt-in template, API key, then five environment variables in Netlify. Guide: [docs/04-forms-newsletter-booking.md](docs/04-forms-newsletter-booking.md), Step 4.
-- [ ] **Test the confirmation e-mails and newsletter sign-up** with real keys. The code has only been tested with the network faked.
+- [x] **Brevo** (confirmation e-mails + newsletter) — done 26 Dec: account, authenticated domain, sender `kontakt@milicauzelac.rs`, `Newsletter` list, API key, five environment variables in Netlify. Guide: [docs/04-forms-newsletter-booking.md](docs/04-forms-newsletter-booking.md), Step 4.
+- [ ] **Double opt-in template** in Brevo, then `BREVO_DOI_SABLON_ID` in Netlify — before the first newsletter (guide 4, Step 4, item 4).
+- [x] **Confirmation e-mail tested** with the real service on 26 Dec (contact form: arrived, reply goes to her Gmail).
+- [ ] **Newsletter sign-up** — sent from the site on 26 Dec; the client still has to confirm the address is in the `Newsletter` list.
 - [ ] **Booking calendar** (Cal.com or Calendly) — account, connected calendar and video tool, "Uvodni razgovor" event; paste its link in the panel under Podešavanja. Guide 4, Step 5.
-- [ ] **Google Analytics 4** and **Google Tag Manager** — create both, paste the GTM ID in the panel, build the tags, test, publish. Guide: [docs/03-analytics.md](docs/03-analytics.md), Parts A–D.
-- [ ] **Mark key events** in GA4 and add the custom dimensions; set data retention to 14 months (guide 3, Part E).
+- [x] **Google Analytics 4** and **Google Tag Manager** — done 26 Dec (`G-GEGLF47F32`, `GTM-KCK7N3VT`), tested in Preview and published. Guide: [docs/03-analytics.md](docs/03-analytics.md), Parts A–D.
+- [x] **Mark key events** in GA4 and add the custom dimensions; set data retention to 14 months (guide 3, Part E) — done 26 Dec.
 - [ ] **Test the "booking completed" event** once the calendar is connected (guide 3, section "booking_complete, once a booking calendar is connected"). It could not be tested without a real calendar.
-- [ ] **Confirm nothing from Google loads before consent** — private window, choose "Samo neophodni", check the browser's Network tab (guide 3, Part D, step 7).
+- [x] **Confirm nothing from Google loads before consent** — checked live on 26 Dec with the published container: no request to Google before a choice or after "Samo neophodni". (Cookies set by an earlier "accept" stay in the browser; see point 7 in the 26 Dec section at the top.)
 - [x] **Google Search Console** — done 17 Dec under your Google account as a **Domain** property: TXT record `google-site-verification=…` on `milicauzelac.rs` in Netlify DNS (keep it, Google rechecks it). Indexing of the home page requested the same evening. The client was added as Owner the same evening.
 - [ ] **UTM links** — give the client the ready-made links for Instagram, LinkedIn and the newsletter (table in guide 3).
 - [ ] **Meta Pixel** — only when paid advertising starts (guide 3).
@@ -243,7 +271,8 @@ grep -rniE "upiši|upisati|tvojdomen|primer: true" src/content
 
 - ~~Whether **Save** in the panel really skips a deploy~~ — confirmed: her saves arrive as `[skip ci]` commits and go live only with **Publish Changes**.
 - ~~Uploading a photo through the panel~~ — confirmed: 23 photos uploaded by the client.
-- Confirmation e-mails and newsletter sign-up against the real Brevo service.
+- ~~Confirmation e-mails against the real Brevo service~~ — confirmed 26 Dec. Newsletter sign-up into the Brevo list: sent, waiting for the client to confirm she sees the contact.
+- The double opt-in call to Brevo (no template yet).
 - The "booking completed" analytics event.
 - ~~Speed with the client's real photos~~ — measured 17 Dec, 100 in all four categories (section 7).
 

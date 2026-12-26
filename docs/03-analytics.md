@@ -2,6 +2,8 @@
 
 Rewritten on 17 Dec 2026 for the live site, `https://milicauzelac.rs`. Follow Parts A to F in order. The reference sections after them explain what the site already does.
 
+**Done on 26 Dec 2026.** Parts A to E were carried out that day under the client's Google account: Measurement ID `G-GEGLF47F32`, container `GTM-KCK7N3VT`. The steps below were corrected the same day wherever Google's screens differed from the first version of this guide, so they describe what was actually clicked.
+
 **What you will have at the end:** the client sees how many people visit, where they come from, which pages they read, and how many send a form or click to book a call.
 
 **What the three tools are:**
@@ -87,14 +89,16 @@ All of this is in [tagmanager.google.com](https://tagmanager.google.com), inside
 ### C2. The Google tag (basic Analytics)
 
 1. Left menu **Tags** → **New**.
-2. Click **Tag Configuration** → **Google Tag**.
-3. **Tag ID:** the Measurement ID (`G-XXXXXXXXXX`).
-4. Click **Triggering** → choose **Initialization - All Pages**.
+2. Click **Tag Configuration** → **Google Analytics** → the first entry, **Google Analytics** (marked "New" in Dec 2026; it replaced the entry that used to be called "Google Tag").
+3. **Measurement ID:** `G-XXXXXXXXXX`.
+4. **Triggering** is already set to **Initialization - All Pages**. If it is empty, choose that.
 5. Name the tag (top left) `GA4 – Google tag`. Click **Save**.
+
+If Tag Manager opens a screen called **Google tag gateway** on the way, close it. It is an optional feature for other hosting platforms and is not used here.
 
 ### C3. Four variables
 
-Left menu **Variables** → scroll to **User-Defined Variables** → **New** → **Variable Configuration** → **Data Layer Variable**. Create these four, one at a time:
+Left menu **Variables** → scroll to **User-Defined Variables** → **New** → **Variable Configuration** → **Data Layer Variable**. Create these four, one at a time. The first column is the title at the top left of the screen; the second goes in the field **Data Layer Variable Name** and must be exactly as written, without `dlv –`:
 
 | Name of the variable (top left) | Data Layer Variable Name |
 | --- | --- |
@@ -133,6 +137,13 @@ Left menu **Variables** → scroll to **User-Defined Variables** → **New** →
 5. **Triggering:** choose `CE – događaji sajta`.
 6. Name the tag `GA4 – događaji sajta`. Click **Save**.
 
+### C6. Two container settings the new Google Analytics tag adds by itself
+
+The tag from C2 adds two settings to the container (the **Settings** tab). Change both before publishing:
+
+1. **Manage automatic event detection:** switch off **Form interactions** and **File downloads**. The site sends its own form and download events; leaving these on counts them twice. Leave page views, scrolls, outbound clicks and video engagement on. **Save**.
+2. **Allow user-provided data capabilities:** switch it off and save. It permits Google's tag to include data visitors type into forms, and the site is built to send no personal data to Google.
+
 ---
 
 ## Part D — Test, then publish the container (10 min)
@@ -155,6 +166,10 @@ Left menu **Variables** → scroll to **User-Defined Variables** → **New** →
 7. Test the opposite. Open the site in a private window, click **Samo neophodni**, press F12, open the **Network** tab, type `google` in the filter and reload the page. There should be **no** request to `googletagmanager.com` or `google-analytics.com`.
 8. Back in Tag Manager: **Submit** (top right) → version name `Prva verzija` → **Publish**.
 
+On the Submit screen, two notices need no action. "You have tags that have not been configured for consent" is safe to ignore: Google's own tags check consent themselves, and the site does not load Tag Manager at all before the visitor accepts. "Add read-only account link" can stay on the recommended option.
+
+If the preview says "Couldn't connect" and no cookie banner is visible, the browser has an older choice saved: scroll to the bottom of the site, click **Podešavanja kolačića**, accept, then click **Retry** and **Connect**. In the preview, lines such as "Link Click" and "Scroll Depth" come from Google's automatic detection, not from the site.
+
 From this moment the numbers are collected for every visitor who accepts cookies.
 
 ---
@@ -165,7 +180,14 @@ In [analytics.google.com](https://analytics.google.com) → **Admin**.
 
 ### E1. Key events (the actions that count as results)
 
-**Data display** → **Key events** → **New key event**. Type each name exactly and save, one at a time:
+**Data display** → **Events** → **Create event** (in Dec 2026 there is no separate "Key events" line; the list has a **Key events** tab). For each name below:
+
+- type the name exactly;
+- switch **Mark as key event** on;
+- under **Default key event value** choose **Don't set a default key event value** (the preset is 1 US dollar per event);
+- under **Choose how to create an event** choose **Create with code**. The other option, "Create without code", would invent the event from page views. Ignore any code it shows; the site already sends the event.
+
+The six names:
 
 - `generate_lead`
 - `booking_request`
@@ -173,6 +195,8 @@ In [analytics.google.com](https://analytics.google.com) → **Admin**.
 - `workshop_signup`
 - `newsletter_signup`
 - `file_download`
+
+"No stream data detected" next to each name is normal for the first hours. `close_convert_lead`, `qualify_lead` and `purchase` are added by Google when "Generate leads" is chosen as the objective; the site never sends them.
 
 ### E2. Custom dimensions (so the details show in reports)
 
@@ -190,7 +214,7 @@ In [analytics.google.com](https://analytics.google.com) → **Admin**.
 
 ### E4. Switch off the duplicate form tracking
 
-**Data collection and modification** → **Data streams** → click the stream `Sajt` → gear icon next to **Enhanced measurement** → switch **Form interactions** off → **Save**. The site sends its own, more precise form events; leaving both on counts forms twice.
+**Data collection and modification** → **Data streams** → click the stream `Sajt` → gear icon next to **Enhanced measurement** → switch **Form interactions** and **File downloads** off → **Save**. The site sends its own, more precise form and download events; leaving both on counts them twice. The same two switches exist in the Tag Manager container (C6); keep the two places in agreement.
 
 ### E5. Optional: leave your own visits out
 

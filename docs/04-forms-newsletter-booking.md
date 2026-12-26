@@ -47,13 +47,13 @@ If spam still gets through, add a third layer: Netlify supports reCAPTCHA on for
 
 Netlify notifies the *owner*, but it does not send a confirmation to the *visitor*, and it is not a newsletter tool. One free service covers both: **Brevo** (free plan: 300 e-mails a day at the time of writing). The code is already written — [`netlify/functions/submission-created.mjs`](../netlify/functions/submission-created.mjs) — and stays dormant until you add the keys.
 
-> **Honest status:** I tested this function's logic with the network stubbed out, but not against the real Brevo service — that needs the client's account. After the setup below, send a test through every form.
+> **Status, 26 Dec 2026:** set up that day under the client's account. The confirmation e-mail was tested against the real service (contact form: arrived from `kontakt@milicauzelac.rs`, Reply addressed to her Gmail). Still not tested against the real service: the newsletter contact appearing in the list (sent, waiting for the client to look) and the double opt-in call (no template yet).
 
-1. Create a Brevo account with the **client's** e-mail: [brevo.com](https://www.brevo.com).
-2. **Verify the sender:** Senders, Domains & Dedicated IPs → add the address confirmations will come from (ideally on the client's own domain, e.g. `kontakt@DOMAIN`). For good deliverability, also **authenticate the domain** — Brevo shows DNS records (DKIM, DMARC) to add at the registrar.
-3. **Create the list:** Contacts → Lists → New list → `Newsletter`. Note its **ID** (a number).
+1. Create a Brevo account with the **client's** e-mail: [brevo.com](https://www.brevo.com). Verify the phone number when asked; Brevo sends nothing before that.
+2. **Authenticate the domain, then add the sender:** Settings → Senders, domains, IPs → **Domains** → Add a domain. Brevo shows four DNS records (a `brevo-code` TXT, two DKIM CNAMEs, a `_dmarc` TXT). They go where the domain's DNS is managed; for this site that is **Netlify DNS**, not the registrar. Keep the existing `google-site-verification` TXT. Then **Senders** → Add a sender, `kontakt@DOMAIN`; with the domain authenticated Brevo accepts it without sending a code. Skip the "branded subdomain" offer. The sender address needs no mailbox: replies go to `MEJL_ZA_ODGOVOR` (below). A brand-new e-mail written to that address does bounce.
+3. **Create the list:** CRM → Contacts → Lists → Create a list → `Newsletter`. Note its **ID** (the number shown as `#3` or similar; Brevo's own sample list is `#2`).
 4. **Double opt-in template** (recommended — it is the proof of consent): Campaigns → Templates → new template → it must contain a confirmation button whose link is `{{ doubleoptin }}`, and the template must be tagged `optin`. Activate it and note its **ID**.
-5. **API key:** account menu → SMTP & API → API Keys → Generate → copy it.
+5. **API key:** Settings → SMTP & API → API keys → Generate a new API key. Expiry: none. Access: **Restricted**, with **Transactional email: All** and **Contacts: Read/write**, everything else None. Copy it at once; it is shown only one time. A key also expires after 90 days without use. Never put it in the repository (it is public); it goes only into Netlify, ticked **Contains secret values**, in the **Production** field.
 6. Netlify → **Project configuration → Environment variables → Add a variable**:
 
 | Key | Value |
