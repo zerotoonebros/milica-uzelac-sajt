@@ -60,6 +60,7 @@ Netlify notifies the *owner*, but it does not send a confirmation to the *visito
 | --- | --- |
 | `BREVO_API_KEY` | the API key (mark as *secret*) |
 | `MEJL_POSILJAOCA` | the verified sender address |
+| `MEJL_ZA_ODGOVOR` | where replies to the confirmations go; needed when the sender address has no mailbox (leave out to use the sender address) |
 | `IME_POSILJAOCA` | `Milica Uzelac` |
 | `BREVO_LISTA_ID` | the list ID |
 | `BREVO_DOI_SABLON_ID` | the double opt-in template ID (leave empty to add contacts without a confirmation e-mail) |

@@ -85,6 +85,9 @@ export const handler = async (event) => {
 
   const ime = String(d.ime ?? '').trim().split(/\s+/)[0] ?? '';
   const potpis = process.env.IME_POSILJAOCA || 'Milica Uzelac';
+  // Odgovori na potvrdu idu na ovu adresu; ako nije uneta, na adresu pošiljaoca.
+  // Potrebno kada je pošiljalac adresa na domenu koja nema svoje sanduče.
+  const zaOdgovor = (process.env.MEJL_ZA_ODGOVOR || '').trim() || posiljalac;
   const sajt = process.env.URL || 'https://tvojdomen.rs';
 
   // 1) Automatska potvrda prijema
@@ -100,7 +103,7 @@ export const handler = async (event) => {
       {
         sender: { name: potpis, email: posiljalac },
         to: [{ email, name: String(d.ime ?? '').trim() || undefined }],
-        replyTo: { email: posiljalac, name: potpis },
+        replyTo: { email: zaOdgovor, name: potpis },
         subject: potvrda.predmet,
         htmlContent: htmlPoruke({ ime, tekst: potvrda.tekst, dodatak, potpis, sajt }),
       },
